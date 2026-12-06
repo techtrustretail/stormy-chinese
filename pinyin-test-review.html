@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stormy's Pinyin Test Fix-Up</title>
+<style>
+:root{--mint:#c8f3e3;--choc:#5b3a29;--ink:#2d2a3a;--soft:#fffaf3;--ok:#1f8a4c;--bad:#c0392b;--sky:#a2d2ff;--pink:#ffc8dd}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#dff7ee,#fff6ec);color:var(--ink);min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--choc);color:#fff}
+header h1{font-size:20px;margin:0;flex:1}
+header a{color:#fff;text-decoration:none;font-size:22px}
+.stars{background:#fff3;padding:4px 10px;border-radius:20px;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:16px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.tab{border:3px solid transparent;background:#fff;border-radius:18px;padding:12px;text-align:left;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #0001}
+.tab b{display:block;font-size:17px;margin-bottom:2px}
+.tab.on{border-color:var(--choc);background:var(--mint)}
+.tab small{color:#666}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 4px 0 #0001;margin-bottom:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.big{font-size:44px}
+.q{font-size:20px;font-weight:700;margin:6px 0 12px}
+.hz{font-size:40px;letter-spacing:4px}
+.play{font-size:30px;border:none;border-radius:50%;width:70px;height:70px;background:var(--sky);cursor:pointer;box-shadow:0 4px 0 #6aa9e0}
+.play.slow{width:54px;height:54px;font-size:20px;background:#d7ecff}
+input.ans{font-size:26px;padding:12px 14px;border:3px solid #ddd;border-radius:14px;width:100%;font-family:inherit}
+input.ans:focus{outline:none;border-color:var(--choc)}
+.preview{font-size:28px;min-height:36px;color:var(--choc);margin:8px 2px}
+.keys{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.key{font-size:22px;min-width:56px;padding:10px;border-radius:12px;border:2px solid #e3d5c8;background:var(--soft);cursor:pointer}
+.key small{display:block;font-size:11px;color:#888}
+.btn{font-size:20px;font-weight:700;padding:12px 22px;border-radius:16px;border:none;cursor:pointer;background:var(--choc);color:#fff;box-shadow:0 4px 0 #3a2418}
+.btn.alt{background:#eee;color:var(--ink);box-shadow:0 4px 0 #ccc}
+.fb{margin-top:14px;padding:14px;border-radius:16px;font-size:17px;line-height:1.45}
+.fb.ok{background:#e3f8ea;border:2px solid #9ad8b0}
+.fb.bad{background:#fdecea;border:2px solid #f1aaa2}
+.fb .vi{color:#555;font-style:italic;display:block;margin-top:4px}
+.model{margin-top:10px;background:#fff8d6;border:2px dashed #e5c84a;padding:10px 12px;border-radius:12px;font-size:19px}
+.prog{height:12px;background:#eee;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#7bdcb5,#5b3a29)}
+.done{text-align:center}
+.parent{background:#fff;border-radius:22px;padding:18px;font-size:15px;line-height:1.55}
+.parent h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid #eee;padding:6px 8px;text-align:left}
+.video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;margin-bottom:12px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tag{display:inline-block;background:var(--pink);border-radius:10px;padding:2px 8px;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <a href="./" title="Back to Stormy's Chinese Island">🏝️</a>
+  <span class="big" style="font-size:34px">🐱☁️</span>
+  <h1>Stormy's Pinyin Test Fix-Up</h1>
+  <span class="stars" id="stars">⭐ 0</span>
+</header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  <details class="parent" style="margin-top:20px">
+    <summary><b>👨‍👩‍👦 Góc bố mẹ (tiếng Việt)</b></summary>
+    <h3>Vì sao có bài này?</h3>
+    <p>Trong ảnh bài <b>Pinyin Test</b> (10 câu), phần nghĩa (câu 6–10) các con làm khá tốt, nhưng phần <b>nghe – viết pinyin (câu 1–5)</b> sai nhiều. Lỗi lặp lại là do con <b>viết theo chính tả tiếng Việt</b>:</p>
+    <table>
+      <tr><th>Cô đọc</th><th>Đúng</th><th>Con hay viết sai</th><th>Mẹo</th></tr>
+      <tr><td>河马 (hà mã)</td><td>hé mǎ</td><td>khé, khê, hừa</td><td>Pinyin không có <b>kh</b>, chỉ viết <b>h</b></td></tr>
+      <tr><td>西瓜 (dưa hấu)</td><td>xī guā</td><td>sī, gi, qua, gūa</td><td><b>x</b> (không phải s) · <b>gu</b> (không phải qu)</td></tr>
+      <tr><td>骑马 (cưỡi ngựa)</td><td>qí mǎ</td><td>gì, chí, chỉ</td><td>Âm nghe như "ch" nhưng viết <b>q</b></td></tr>
+      <tr><td>母鸡 (gà mái)</td><td>mǔ jī</td><td>mủ chi, mù ji</td><td>Âm "ch" nhẹ viết <b>j</b>; mǔ là thanh 3 (ˇ)</td></tr>
+      <tr><td>喇叭 (cái kèn)</td><td>lǎ bā</td><td>lǎ pā, lā bō</td><td>Âm nghe như "p" của tiếng Việt viết <b>b</b></td></tr>
+      <tr><td>Dấu thanh</td><td>ˉ ˊ ˇ ˋ</td><td>dùng dấu tiếng Việt (ả, ã, ạ)</td><td>Chỉ có 4 dấu, đặt trên nguyên âm chính</td></tr>
+    </table>
+    <h3>Cách dùng (10–15 phút/ngày)</h3>
+    <p>Ngày 1: <b>Test Redo</b> · Ngày 2: <b>Trap Sounds</b> · Ngày 3: <b>Tone Detective</b> · Ngày 4: <b>My Family</b> (video cô gửi: 你家有几口人). Mỗi câu con tự gõ → bấm Check → app báo đúng/sai + mẹo → hiện đáp án đúng. Câu sai tự vào nút <b>🔁 Fix my mistakes</b> để ôn lại.</p>
+    <p>Gõ trên iPad: gõ chữ rồi bấm nút dấu (ˉ ˊ ˇ ˋ) ngay sau âm tiết, hoặc gõ số: <code>he2 ma3</code> = hé mǎ. Chữ ü gõ <code>v</code>.</p>
+  </details>
+</main>
+<script>
+// ---------- data ----------
+const A = id => `audio/review5/${id}.mp3`;
+const SETS = {
+  test: {icon:"📝", name:"Test Redo", sub:"Your Pinyin Test, again", items:[
+    {id:"hm", kind:"py", hz:"河马", ans:"hé mǎ", en:"hippo", vi:"hà mã"},
+    {id:"xg", kind:"py", hz:"西瓜", ans:"xī guā", en:"watermelon", vi:"dưa hấu"},
+    {id:"qm", kind:"py", hz:"骑马", ans:"qí mǎ", en:"ride a horse", vi:"cưỡi ngựa"},
+    {id:"mj", kind:"py", hz:"母鸡", ans:"mǔ jī", en:"hen", vi:"gà mái"},
+    {id:"lb", kind:"py", hz:"喇叭", ans:"lǎ bā", alt:["lǎ ba"], en:"trumpet", vi:"cái kèn"},
+    {id:"bb", kind:"mean", hz:"爸爸", py:"bàba", mean:["bố","ba","cha","dad","father","daddy"], en:"dad", vi:"bố"},
+    {id:"xx", kind:"mean", hz:"学校", py:"xuéxiào", mean:["trường học","trường","school"], en:"school", vi:"trường học"},
+    {id:"sui", kind:"mean", hz:"岁", py:"suì", mean:["tuổi","age","years old","year old"], en:"years old", vi:"tuổi"},
+    {id:"sm", kind:"mean", hz:"什么", py:"shénme", mean:["cái gì","gì","what"], en:"what", vi:"cái gì"},
+    {id:"dd", kind:"mean", hz:"弟弟", py:"dìdi", mean:["em trai","younger brother","little brother"], en:"younger brother", vi:"em trai"}
+  ]},
+  trap: {icon:"🪤", name:"Trap Sounds", sub:"q j x h b — not Vietnamese!", items:[
+    {id:"qi2", kind:"py", hz:"骑", ans:"qí", pair:"chí 迟"},
+    {id:"chi2", kind:"py", hz:"迟", ans:"chí", pair:"qí 骑"},
+    {id:"qi1", kind:"py", hz:"七", ans:"qī", pair:"chī 吃"},
+    {id:"chi1", kind:"py", hz:"吃", ans:"chī", pair:"qī 七"},
+    {id:"ji1", kind:"py", hz:"鸡", ans:"jī", pair:"zhī 知"},
+    {id:"zhi1", kind:"py", hz:"知", ans:"zhī", pair:"jī 鸡"},
+    {id:"jia1", kind:"py", hz:"家", ans:"jiā", pair:"zhā 渣"},
+    {id:"zha1", kind:"py", hz:"渣", ans:"zhā", pair:"jiā 家"},
+    {id:"xi1", kind:"py", hz:"西", ans:"xī", pair:"shī 诗"},
+    {id:"shi1", kind:"py", hz:"诗", ans:"shī", pair:"xī 西"},
+    {id:"xu1", kind:"py", hz:"虚", ans:"xū", pair:"shū 书"},
+    {id:"shu1", kind:"py", hz:"书", ans:"shū", pair:"xū 虚"},
+    {id:"he1", kind:"py", hz:"喝", ans:"hē", pair:"kē 科"},
+    {id:"ke1", kind:"py", hz:"科", ans:"kē", pair:"hē 喝"},
+    {id:"ba1", kind:"py", hz:"八", ans:"bā", pair:"pā 趴"},
+    {id:"pa1", kind:"py", hz:"趴", ans:"pā", pair:"bā 八"},
+    {id:"ba4", kind:"py", hz:"爸", ans:"bà", pair:"pà 怕"},
+    {id:"pa4", kind:"py", hz:"怕", ans:"pà", pair:"bà 爸"},
+    {id:"cao3", kind:"py", hz:"草", ans:"cǎo", pair:"chǎo 炒"},
+    {id:"zao3", kind:"py", hz:"早", ans:"zǎo", pair:"zhǎo 找"},
+    {id:"se4", kind:"py", hz:"色", ans:"sè", pair:"shè 社"},
+    {id:"she4", kind:"py", hz:"社", ans:"shè", pair:"sè 色"}
+  ], pick:10},
+  tone: {icon:"🎵", name:"Tone Detective", sub:"Hear it: tone 1, 2, 3 or 4?", items:[
+    ["sha1","沙","shā"],["sha2","啥","shá"],["sha3","傻","shǎ"],["sha4","霎","shà"],
+    ["ma1","妈","mā"],["ma2","麻","má"],["ma3","马","mǎ"],["ma4","骂","mà"],
+    ["ji1","鸡","jī"],["ji2","急","jí"],["ji3","挤","jǐ"],["ji4","记","jì"],
+    ["guo1","锅","guō"],["guo2","国","guó"],["guo3","果","guǒ"],["guo4","过","guò"],
+    ["qiang1","枪","qiāng"],["qiang2","墙","qiáng"],["qiang3","抢","qiǎng"]
+  ].map(([id,hz,ans])=>({id,hz,ans,kind:"tone"})), pick:10},
+  fam: {icon:"👨‍👩‍👦", name:"My Family", sub:"Video: 你家有几口人?", video:"vj5ndFRcsU0", items:[
+    {id:"bb", kind:"py", hz:"爸爸", ans:"bà ba", alt:["bà bà"], en:"dad", vi:"bố"},
+    {id:"mm", kind:"py", hz:"妈妈", ans:"mā ma", alt:["mā mā"], en:"mum", vi:"mẹ"},
+    {id:"gg", kind:"py", hz:"哥哥", ans:"gē ge", alt:["gē gē"], en:"older brother", vi:"anh trai"},
+    {id:"jj", kind:"py", hz:"姐姐", ans:"jiě jie", alt:["jiě jiě"], en:"older sister", vi:"chị gái"},
+    {id:"dd", kind:"py", hz:"弟弟", ans:"dì di", alt:["dì dì"], en:"younger brother", vi:"em trai"},
+    {id:"mei", kind:"py", hz:"妹妹", ans:"mèi mei", alt:["mèi mèi"], en:"younger sister", vi:"em gái"},
+    {id:"jkr", kind:"py", hz:"几口人", ans:"jǐ kǒu rén", en:"how many people", vi:"mấy người"},
+    {id:"q_jkr", kind:"mine", hz:"你家有几口人？", py:"Nǐ jiā yǒu jǐ kǒu rén?", en:"How many people are in your family?", vi:"Nhà bạn có mấy người?"}
+  ]}
+};
+
+// ---------- pinyin helpers ----------
+const MARKS = {a:"āáǎà",e:"ēéěè",i:"īíǐì",o:"ōóǒò",u:"ūúǔù",v:"ǖǘǚǜ"};
+const REV = {}; for (const [b,s] of Object.entries(MARKS)) [...s].forEach((c,i)=>REV[c]=[b,i+1]);
+const VN_MARK = /[ảãạẩẫậằẳẵặẻẽẹềểễệỉĩịỏõọồổỗộờởỡợủũụừửữựỳỷỹỵ]/;
+function parse(s){
+  s = (s||"").toLowerCase().normalize("NFC").replace(/ü/g,"v").replace(/u:/g,"v").replace(/[ǖǘǚǜ]/g,c=>c);
+  const toks = s.split(/[\s,.'’\-?!。？]+/).flatMap(t=>t.match(/[^0-9]+[0-9]?/g)||[]);
+  return toks.map(t=>{
+    let tone=0, base="";
+    for (const c of t){ if (REV[c]){ base+=REV[c][0]; tone=REV[c][1]; } else if (/[0-9]/.test(c)) tone=+c; else base+=c; }
+    if (tone===5) tone=0;
+    return {base, tone};
+  }).filter(x=>x.base);
+}
+function markOne(base, tone){
+  if (!tone) return base.replace(/v/g,"ü");
+  let i = base.search(/[ae]/); if (i<0) i = base.indexOf("ou");
+  if (i<0){ const m=[...base].map((c,k)=>"aeiouv".includes(c)?k:-1).filter(k=>k>=0); i=m.length?m[m.length-1]:-1; }
+  if (i<0) return base;
+  const c = base[i]; return (base.slice(0,i)+MARKS[c][tone-1]+base.slice(i+1)).replace(/v/g,"ü");
+}
+const show = syls => syls.map(x=>markOne(x.base,x.tone)).join(" ");
+const INITS = ["zh","ch","sh","kh","gi","tr","ph","th","nh","ng","qu","b","p","m","f","d","t","n","l","g","k","h","j","q","x","z","c","s","r","y","w"];
+const ini = b => INITS.find(i=>b.startsWith(i)) || "";
+const TIPS = {
+  "q": ["It sounds like Vietnamese “ch”, but in pinyin we WRITE q.","Nghe giống “ch” nhưng pinyin viết là q."],
+  "j": ["Soft “ch” sound → write j (like jī 鸡).","Âm “ch” nhẹ → viết j."],
+  "x": ["This hissy sound is x (smile when you say it!).","Âm “xì” này viết là x, không phải s."],
+  "h": ["Pinyin has no kh. Just write h!","Pinyin không có kh, chỉ viết h."],
+  "b": ["Pinyin b sounds like Vietnamese p. Write b!","Âm nghe như “p” tiếng Việt → viết b."],
+  "p": ["Pinyin p has a puff of air (put your hand in front of your mouth).","p bật hơi mạnh, có luồng gió ra tay."],
+  "g": ["Write g + u: guā, not qua.","Viết gu (guā), không viết qua."],
+  "zh":["Tongue curls up → zh (no i-sound after it).","Cong lưỡi → zh."],
+  "ch":["Tongue curls up + puff of air → ch.","Cong lưỡi, bật hơi → ch."],
+  "sh":["Tongue curls up → sh.","Cong lưỡi → sh."],
+  "s": ["Flat tongue → s (no curl).","Lưỡi thẳng → s."],
+  "z": ["Flat tongue, like “dz” → z.","Lưỡi thẳng → z."],
+  "c": ["Flat tongue, like “ts” → c.","Lưỡi thẳng, bật hơi → c."],
+  "k": ["Strong puff of air → k.","Bật hơi mạnh → k."]
+};
+const TONE_NAMES = ["","tone 1 ˉ (high, flat)","tone 2 ˊ (going up)","tone 3 ˇ (down then up)","tone 4 ˋ (falling down)"];
+function diagnose(exp, got){
+  const out = [];
+  if (got.length !== exp.length) return [[`I hear ${exp.length} sound${exp.length>1?"s":""} — leave a space between them.`,`Có ${exp.length} âm tiết, nhớ cách ra nhé.`]];
+  exp.forEach((e,k)=>{
+    const g = got[k];
+    if (e.base !== g.base){
+      const ei = ini(e.base), gi = ini(g.base);
+      if (ei !== gi && TIPS[ei]) out.push([`“${markOne(g.base,g.tone)}” → ${TIPS[ei][0]}`, TIPS[ei][1]]);
+      else out.push([`Check the spelling: “${markOne(e.base,0)}”.`,`Xem lại cách viết: ${markOne(e.base,0)}.`]);
+    }
+    if (e.tone && e.tone !== g.tone){
+      out.push([g.tone ? `Tone: you wrote ${TONE_NAMES[g.tone].split(" (")[0]}, it is ${TONE_NAMES[e.tone]}.` : `Don't forget the tone mark: ${TONE_NAMES[e.tone]}.`,
+                g.tone ? "Sai dấu thanh, nghe lại đường lên xuống." : "Thiếu dấu thanh."]);
+    }
+  });
+  return out;
+}
+function sameSyl(exp, got){
+  return exp.length===got.length && exp.every((e,k)=>e.base===got[k].base && (e.tone===got[k].tone || (e.tone===0 && got[k].tone===0)));
+}
+const fold = s => (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim();
+
+// ---------- state ----------
+const KEY = "stormy-review5";
+const S = Object.assign({stars:0, miss:{}}, JSON.parse(localStorage.getItem(KEY)||"{}"));
+const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); document.getElementById("stars").textContent = "⭐ "+S.stars; };
+let cur = null; // {set, list, i, right, checked}
+const audio = new Audio();
+function play(id, slow){ audio.src = A(id); audio.playbackRate = slow ? 0.7 : 1; audio.play().catch(()=>{}); }
+const shuffle = a => a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+
+function tabs(){
+  const missN = Object.keys(S.miss).length;
+  const all = Object.entries(SETS).map(([k,s])=>`<button class="tab ${cur&&cur.set===k?"on":""}" onclick="start('${k}')"><b>${s.icon} ${s.name}</b><small>${s.sub}</small></button>`);
+  all.push(`<button class="tab ${cur&&cur.set==="fix"?"on":""}" onclick="start('fix')"><b>🔁 Fix my mistakes</b><small>${missN ? missN+" to practise" : "No mistakes yet!"}</small></button>`);
+  document.getElementById("tabs").innerHTML = all.join("");
+}
+function start(k){
+  let list;
+  if (k==="fix"){
+    list = Object.keys(S.miss).map(key=>{ const [s,id]=key.split("/"); const it=SETS[s].items.find(x=>x.id===id); return it && Object.assign({_set:s}, it); }).filter(Boolean);
+    if (!list.length){ cur={set:"fix"}; tabs(); view(`<div class="card done"><div class="big">😺🎉</div><p class="q">No mistakes to fix. Super!</p><p>Không còn câu sai nào. Giỏi lắm!</p></div>`); return; }
+    list = shuffle(list);
+  } else {
+    const s = SETS[k]; list = s.items.map(x=>Object.assign({_set:k}, x));
+    if (s.pick) list = shuffle(list).slice(0, s.pick);
+  }
+  cur = {set:k, list, i:0, right:0}; tabs(); ask();
+}
+function view(h){ document.getElementById("view").innerHTML = h; }
+function ask(){
+  const it = cur.list[cur.i], n = cur.list.length;
+  cur.checked = false;
+  const s = SETS[cur.set];
+  let top = `<div class="prog"><i style="width:${cur.i/n*100}%"></i></div><div class="row" style="justify-content:space-between"><span class="tag">${cur.i+1} / ${n}</span><span>✅ ${cur.right}</span></div>`;
+  if (s && s.video && cur.i===0) top += `<div class="video" style="margin-top:12px"><iframe src="https://www.youtube-nocookie.com/embed/${s.video}" allowfullscreen title="你家有几口人"></iframe></div><p>Watch the video first, then write the words. <i>Xem video trước rồi viết từ.</i></p>`;
+  const playBtns = `<div class="row"><button class="play" onclick="play('${it.id}')">🔊</button><button class="play slow" onclick="play('${it.id}',1)">🐢</button></div>`;
+  let body = "";
+  if (it.kind==="py"){
+    body = `<p class="q">🎧 Listen and write the pinyin (with tone marks).</p>${playBtns}${it.pair?`<p style="color:#888">Careful! It might be a trap…</p>`:""}${pyInput()}`;
+  } else if (it.kind==="mean"){
+    body = `<p class="q">What does it mean? Write in Vietnamese or English.</p><div class="row"><span class="hz">${it.hz}</span><button class="play slow" onclick="play('${it.id}')">🔊</button></div>
+      <input class="ans" id="ans" autocomplete="off" autocapitalize="off" placeholder="e.g. mẹ / mum" onkeydown="if(event.key==='Enter')check()">`;
+  } else if (it.kind==="tone"){
+    body = `<p class="q">🎵 Which tone? Type 1, 2, 3 or 4.</p>${playBtns}
+      <div class="keys">${[1,2,3,4].map(t=>`<button class="key" onclick="setTone(${t})">${["ˉ","ˊ","ˇ","ˋ"][t-1]}<small>tone ${t}</small></button>`).join("")}</div>
+      <input class="ans" id="ans" inputmode="numeric" maxlength="1" autocomplete="off" placeholder="1 2 3 4" onkeydown="if(event.key==='Enter')check()">`;
+  } else if (it.kind==="mine"){
+    body = `<p class="q">Your turn! The teacher asks:</p><div class="row"><span class="hz" style="font-size:30px">${it.hz}</span><button class="play" onclick="play('${it.id}')">🔊</button></div>
+      <p>${it.py} — <i>${it.en}</i></p><p>Write YOUR answer in pinyin: <b>Wǒ jiā yǒu ___ kǒu rén.</b></p>${pyInput("wǒ jiā yǒu … kǒu rén")}`;
+  }
+  view(`<div class="card">${top}${body}<div class="row" style="margin-top:14px"><button class="btn" id="go" onclick="check()">Check ✔</button></div><div id="fb"></div></div>`);
+  const a = document.getElementById("ans"); if (a) a.focus({preventScroll:true});
+  if (it.kind!=="mean" && it.kind!=="mine") setTimeout(()=>play(it.id), 300);
+}
+function pyInput(ph){
+  return `<input class="ans" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${ph||"e.g. he2 ma3 → hé mǎ"}" oninput="prev()" onkeydown="if(event.key==='Enter')check()">
+  <div class="preview" id="prev"></div>
+  <div class="keys">${[1,2,3,4].map(t=>`<button class="key" onclick="addTone(${t})">${["ā","á","ǎ","à"][t-1]}<small>tone ${t}</small></button>`).join("")}
+  <button class="key" onclick="addTxt('v')">ü</button><button class="key" onclick="addTxt(' ')">␣<small>space</small></button><button class="key" onclick="back()">⌫</button></div>`;
+}
+const $a = () => document.getElementById("ans");
+function prev(){ const p=document.getElementById("prev"); if(p){ const v=$a().value; p.textContent = v ? show(parse(v)) : ""; const w=VN_MARK.test(v); if(w) p.textContent += "  ⚠️ Vietnamese marks (ả ã ạ) are not pinyin!"; } }
+function addTone(t){ const a=$a(); a.value = a.value.replace(/\s+$/,"") + t + " "; prev(); a.focus(); }
+function addTxt(c){ const a=$a(); a.value += c; prev(); a.focus(); }
+function back(){ const a=$a(); a.value = a.value.slice(0,-1); prev(); a.focus(); }
+function setTone(t){ $a().value = t; check(); }
+function check(){
+  if (cur.checked){ next(); return; }
+  const it = cur.list[cur.i], v = $a().value.trim();
+  if (!v){ $a().focus(); return; }
+  let ok=false, tips=[], model="";
+  if (it.kind==="py"){
+    const got = parse(v), answers = [it.ans].concat(it.alt||[]).map(parse);
+    ok = answers.some(e=>sameSyl(e,got));
+    if (!ok) tips = diagnose(answers[0], got);
+    if (!ok && VN_MARK.test(v)) tips.unshift(["Use only 4 pinyin marks: ˉ ˊ ˇ ˋ.","Không dùng dấu tiếng Việt (hỏi, ngã, nặng)."]);
+    model = `${it.ans} &nbsp;<span style="font-size:26px">${it.hz}</span>${it.en?` &nbsp;= ${it.en} / ${it.vi}`:""}${it.pair?`<br><small>Its trap twin: ${it.pair}</small>`:""}`;
+  } else if (it.kind==="mean"){
+    const f = fold(v); ok = it.mean.some(m=>{ const g=fold(m); return f===g || (g.length>3 && f.includes(g)); });
+    if (!ok) tips = [["Not quite. Listen and look at the characters again.","Chưa đúng, nghe lại và nhìn chữ nhé."]];
+    model = `<span style="font-size:26px">${it.hz}</span> ${it.py} = <b>${it.vi}</b> / ${it.en}`;
+  } else if (it.kind==="tone"){
+    const want = parse(it.ans)[0].tone; ok = +v===want;
+    if (!ok) tips = [[`It is ${TONE_NAMES[want]}.`, ["","Thanh 1: ngang, cao","Thanh 2: đi lên (như dấu sắc)","Thanh 3: xuống rồi lên","Thanh 4: rơi mạnh xuống"][want]]];
+    model = `${it.ans} &nbsp;<span style="font-size:26px">${it.hz}</span> — tone ${want}`;
+  } else if (it.kind==="mine"){
+    const got = parse(v), bases = got.map(x=>x.base).join(" ");
+    const m = bases.match(/^wo jia you (liang|san|si|wu|liu|qi|ba|jiu|shi|er) kou ren$/);
+    const pat = parse("wǒ jiā yǒu");
+    const tonesOk = got.length===6 && pat.every((p,k)=>p.tone===got[k].tone) && got[4].tone===3 && got[5].tone===2;
+    ok = !!m && m[1]!=="er" && tonesOk;
+    if (m && m[1]==="er") tips.push(["For 2 people say liǎng (两), not èr!","2 người nói liǎng kǒu rén, không nói èr."]);
+    else if (!m) tips.push(["Use the pattern: wǒ jiā yǒu + number + kǒu rén.","Dùng mẫu: wǒ jiā yǒu + số + kǒu rén."]);
+    else if (!tonesOk) tips.push(["Check the tone marks: wǒ jiā yǒu … kǒu rén.","Kiểm tra lại dấu thanh."]);
+    model = `我家有四口人。Wǒ jiā yǒu sì kǒu rén. <button class="play slow" onclick="play('a_4')">🔊</button><br><small>(sì = 4 · sān = 3 · wǔ = 5 · liǎng = 2)</small>`;
+  }
+  cur.checked = true;
+  const key = it._set+"/"+it.id;
+  if (ok){ cur.right++; S.stars++; delete S.miss[key]; } else S.miss[key]=1;
+  save();
+  const tipHtml = tips.slice(0,3).map(t=>`• ${t[0]}<span class="vi">${t[1]}</span>`).join("");
+  document.getElementById("fb").innerHTML = `<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✅ Correct! ⭐ +1":"❌ Not yet — good try!"}</b><div>${ok?"Stormy is purring! 😺":""}${tipHtml}</div>
+    <div class="model">📗 Correct answer: ${model}</div></div>`;
+  document.getElementById("go").textContent = cur.i+1<cur.list.length ? "Next ➜" : "Finish 🏁";
+  if (!ok) play(it.kind==="mine"?"a_4":it.id);
+}
+function next(){
+  cur.i++;
+  if (cur.i < cur.list.length) return ask();
+  const n = cur.list.length, pct = Math.round(cur.right/n*100);
+  tabs();
+  view(`<div class="card done"><div class="big">${pct>=80?"😺🏆":pct>=50?"😺👍":"😺💪"}</div><p class="q">${cur.right} / ${n} correct</p>
+    <p>${pct>=80?"Amazing! Stormy gives you a mint-chocolate ice cream 🍦":"Keep going! Practise your mistakes and try again."}<br><i>${pct>=80?"Tuyệt vời!":"Cố lên! Ôn lại câu sai rồi làm lại nhé."}</i></p>
+    <div class="row" style="justify-content:center"><button class="btn" onclick="start('${cur.set}')">Play again</button>${Object.keys(S.miss).length?`<button class="btn alt" onclick="start('fix')">🔁 Fix my mistakes</button>`:""}</div></div>`);
+}
+save(); tabs();
+view(`<div class="card"><p class="q">Hi Tiger! 🐯 Let's fix the Pinyin Test with Stormy.</p>
+<p>Pick a game above. Listen 🔊, write, press <b>Check</b>.<br>Slow voice: 🐢 · Tone marks: tap ā á ǎ à after a sound, or type numbers (<b>he2 ma3</b> = hé mǎ).</p>
+<p class="vi" style="color:#666"><i>Chọn một trò ở trên. Nghe, tự viết, bấm Check.</i></p></div>`);
+</script>
+</body>
+</html>
