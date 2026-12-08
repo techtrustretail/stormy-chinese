@@ -146,14 +146,15 @@ const SKIN="#f3cba6",HAIR="#1d1a1a";
 function kid(c,talk,mess){ // returns <g> drawn at origin, ~ 120 wide x 200 tall, feet at y=200
   const C={P:{shirt:"#23847f",trim:"#1b6662",hair:"buzz",scale:1},
            K:{shirt:"#5fc6ee",trim:"#1f2f6b",hair:"buzz",glasses:1,scale:1.18},
-           U:{shirt:"#f39232",trim:"#c96b12",hair:"spiky",scale:.98},
-           C:{shirt:"#b57be8",trim:"#8c4fc7",hair:"long",scale:1.1}}[c];
+           U:{shirt:"#222326",trim:"#3a3b40",hair:"short",scale:.92},
+           C:{shirt:"#f7f7f9",trim:"#dcdce3",hair:"long",scale:1.22,shorts:"#1f1f24"}}[c];
   const mouth=talk?`<ellipse cx="60" cy="66" rx="9" ry="7" fill="#7a2a2a"/><ellipse cx="60" cy="69" rx="5" ry="3" fill="#e86f6f"/>`:`<path d="M51 64 Q60 71 69 64" stroke="#7a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   let hairBack="",hairFront="";
   if(C.hair==="buzz") hairFront=`<path d="M24 44 Q26 8 60 8 Q94 8 96 44 Q92 26 60 24 Q30 25 24 44Z" fill="${HAIR}" opacity=".88"/>`;
+  if(C.hair==="short") hairFront=`<path d="M23 46 Q22 6 60 6 Q98 6 97 46 Q93 24 76 22 Q70 30 60 26 Q48 30 40 22 Q27 26 23 46Z" fill="${HAIR}"/>`;
   if(C.hair==="spiky") hairFront=`<path d="M22 46 L26 18 L36 26 L42 6 L52 20 L60 2 L68 20 L78 6 L84 26 L94 18 L98 46 Q90 28 60 26 Q30 28 22 46Z" fill="${HAIR}"/>`;
-  if(C.hair==="long"){hairBack=`<path d="M18 46 Q16 4 60 4 Q104 4 102 46 L106 112 Q84 120 60 116 Q36 120 14 112Z" fill="#3a2418"/>`;
-    hairFront=`<path d="M22 50 Q24 10 60 10 Q96 10 98 50 Q86 24 64 26 Q56 40 30 36Z" fill="#3a2418"/><circle cx="90" cy="20" r="9" fill="#ff6b9a"/><circle cx="102" cy="16" r="9" fill="#ff6b9a"/><circle cx="96" cy="19" r="5" fill="#ffd1e0"/>`;}
+  if(C.hair==="long"){hairBack=`<path d="M16 46 Q14 2 60 2 Q106 2 104 46 L110 150 Q96 158 84 150 L86 96 L34 96 L36 150 Q24 158 10 150Z" fill="#141216"/>`;
+    hairFront=`<path d="M20 60 Q18 8 60 8 Q102 8 100 60 Q96 34 84 28 Q76 40 60 34 Q44 40 36 28 Q24 34 20 60Z" fill="#141216"/>`;}
   const glasses=C.glasses?`<g fill="none" stroke="#111" stroke-width="3.2"><rect x="30" y="38" width="24" height="17" rx="4"/><rect x="66" y="38" width="24" height="17" rx="4"/><path d="M54 45h12"/></g>`:"";
   const cake=mess?`<g fill="#fff6e6" stroke="#e7b8c8" stroke-width="1.5"><circle cx="40" cy="62" r="7"/><circle cx="78" cy="66" r="8"/><circle cx="62" cy="78" r="6"/><circle cx="50" cy="30" r="5"/></g><circle cx="40" cy="60" r="2.4" fill="#e74c3c"/><circle cx="78" cy="63" r="2.4" fill="#e74c3c"/>`:"";
   return `<g transform="scale(${C.scale})">
@@ -161,7 +162,7 @@ function kid(c,talk,mess){ // returns <g> drawn at origin, ~ 120 wide x 200 tall
    <rect x="28" y="96" width="64" height="70" rx="20" fill="${C.shirt}"/><path d="M44 96 Q60 108 76 96" stroke="${C.trim}" stroke-width="5" fill="none"/>
    <rect x="14" y="104" width="18" height="46" rx="9" fill="${C.shirt}"/><rect x="88" y="104" width="18" height="46" rx="9" fill="${C.shirt}"/>
    <circle cx="23" cy="152" r="8" fill="${SKIN}"/><circle cx="97" cy="152" r="8" fill="${SKIN}"/>
-   <rect x="36" y="160" width="20" height="36" rx="8" fill="#34495e"/><rect x="64" y="160" width="20" height="36" rx="8" fill="#34495e"/>
+   <rect x="36" y="160" width="20" height="36" rx="8" fill="${C.shorts?SKIN:"#34495e"}"/><rect x="64" y="160" width="20" height="36" rx="8" fill="${C.shorts?SKIN:"#34495e"}"/>${C.shorts?`<rect x="30" y="156" width="60" height="18" rx="6" fill="${C.shorts}"/>`:""}
    <ellipse cx="46" cy="198" rx="14" ry="6" fill="#fff"/><ellipse cx="74" cy="198" rx="14" ry="6" fill="#fff"/>
    <rect x="52" y="82" width="16" height="16" fill="${SKIN}"/>
    <ellipse cx="22" cy="52" rx="7" ry="10" fill="${SKIN}"/><ellipse cx="98" cy="52" rx="7" ry="10" fill="${SKIN}"/>
@@ -187,7 +188,7 @@ function cat(talk){ // Stormy: cloud-white grey cat
    <ellipse cx="36" cy="72" rx="6" ry="4" fill="#ff9e9e" opacity=".5"/><ellipse cx="84" cy="72" rx="6" ry="4" fill="#ff9e9e" opacity=".5"/></g>`;
 }
 const fig=(c,talk,mess)=>c==="S"?cat(talk):kid(c,talk,mess);
-const SC={P:1,K:1.18,U:.98,C:1.1,S:1};
+const SC={P:1,K:1.18,U:.92,C:1.22,S:1};
 function room(){return `<rect width="400" height="270" fill="#fdf3e1"/><rect y="215" width="400" height="55" fill="#e8c9a0"/>
  <rect x="150" y="26" width="100" height="74" rx="6" fill="#bfe3ff" stroke="#fff" stroke-width="6"/><g fill="#fff"><circle cx="170" cy="46" r="3"/><circle cx="215" cy="40" r="2.5"/><circle cx="232" cy="70" r="3"/><circle cx="185" cy="78" r="2"/></g>
  <path d="M0 8 Q50 26 100 8 Q150 26 200 8 Q250 26 300 8 Q350 26 400 8" stroke="#2f9e6b" stroke-width="5" fill="none"/>
