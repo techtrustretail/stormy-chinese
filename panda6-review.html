@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panda Fun 6 Review</title>
+<style>
+:root{--mint:#c8f3e3;--choc:#5b3a29;--ink:#2d2a3a;--soft:#fffaf3;--sky:#a2d2ff;--pink:#ffc8dd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#dff7ee,#fff6ec);color:var(--ink);min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--choc);color:#fff}
+header h1{font-size:20px;margin:0;flex:1}
+header a{color:#fff;text-decoration:none;font-size:24px}
+.stars{background:#fff3;padding:4px 10px;border-radius:20px;font-weight:700}
+main{max-width:780px;margin:0 auto;padding:16px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.tab{border:3px solid transparent;background:#fff;border-radius:18px;padding:12px;text-align:left;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #0001;color:var(--ink)}
+.tab b{display:block;font-size:17px;margin-bottom:2px}
+.tab.on{border-color:var(--choc);background:var(--mint)}
+.tab small{color:#666}
+.card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 4px 0 #0001;margin-bottom:16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.q{font-size:21px;font-weight:700;margin:6px 0 12px}
+.prompt{display:flex;align-items:center;gap:16px;justify-content:center;margin:8px 0 18px}
+.hz{font-size:46px;letter-spacing:4px}
+.play{font-size:34px;border:none;border-radius:50%;width:84px;height:84px;background:var(--sky);cursor:pointer;box-shadow:0 5px 0 #6aa9e0}
+.play.slow{width:60px;height:60px;font-size:24px;background:#d7ecff;box-shadow:0 4px 0 #9cc6ee}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.opt{border:4px solid #eee;background:var(--soft);border-radius:22px;padding:14px 8px;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink);transition:transform .1s}
+.opt:active{transform:scale(.96)}
+.opt .pic{font-size:46px;line-height:1.1}
+.opt .py{font-size:30px;font-weight:700;margin-top:6px}
+.opt .sub{font-size:15px;color:#777;margin-top:2px}
+.opt.sel{border-color:#6aa9e0;background:#eaf4ff}
+.opt.right{border-color:#2fb36a;background:#e3f8ea}
+.opt.wrong{border-color:#e07062;background:#fdecea;opacity:.75}
+.opt.playing{box-shadow:0 0 0 6px #ffe07a}
+.ini{color:#d1495b}
+.hint{color:#888;text-align:center;margin:12px 0 0;font-size:15px}
+.btn{font-size:21px;font-weight:700;padding:14px 26px;border-radius:18px;border:none;cursor:pointer;background:var(--choc);color:#fff;box-shadow:0 4px 0 #3a2418}
+.btn:disabled{opacity:.35}
+.btn.alt{background:#eee;color:var(--ink);box-shadow:0 4px 0 #ccc}
+.fb{margin-top:16px;padding:16px;border-radius:18px;font-size:18px;line-height:1.45}
+.fb.ok{background:#e3f8ea;border:2px solid #9ad8b0}
+.fb.bad{background:#fdecea;border:2px solid #f1aaa2}
+.vi{color:#555;font-style:italic;display:block;margin-top:3px;font-size:16px}
+.say{margin-top:14px;background:#fff8d6;border:2px dashed #e5c84a;padding:14px;border-radius:16px;text-align:center}
+.say .big{font-size:60px}
+.say .word{font-size:34px;font-weight:700}
+.dots{font-size:30px;letter-spacing:8px}
+.prog{height:12px;background:#eee;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#7bdcb5,#5b3a29)}
+.tag{display:inline-block;background:var(--pink);border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
+.done{text-align:center}
+.done .big{font-size:64px}
+.parent{background:#fff;border-radius:22px;padding:18px;font-size:15px;line-height:1.55}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid #eee;padding:6px 8px;text-align:left}
+.video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;margin-bottom:12px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.cat{display:inline-block;animation:bob 1.6s infinite}
+</style>
+</head>
+<body>
+<header>
+  <a href="./" title="Back to Stormy's Chinese Island">🏝️</a>
+  <span class="cat" style="font-size:32px">🐱☁️</span>
+  <h1>Panda Fun 6 Review</h1>
+  <span class="stars" id="stars">⭐ 0</span>
+</header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  <details class="parent" style="margin-top:20px">
+    <summary><b>👨‍👩‍👦 Góc bố mẹ (tiếng Việt)</b></summary>
+    <h3>Bài Panda Fun Unit 6 (cô yêu cầu)</h3>
+<p>Ôn từ gia đình + câu <b>你家有几口人？</b> · Từ mới <b>苹果 táo, 蛋糕 bánh, 可乐 cô-ca, 冰淇淋 kem</b> · Mẫu câu <b>我喜欢… (I like…)</b>.</p>
+<p>Cách học: con <b>không phải viết</b>. Nghe 🔊 → chạm từng thẻ để nghe → chọn → <b>Check</b> → nói theo Stormy 3 lần. Câu sai tự vào <b>🔁 Fix my mistakes</b>.</p>
+<p>Lịch gợi ý (10–15 phút/ngày): Ngày 1 <b>Word Cards</b> + <b>Family Words</b> · Ngày 2 <b>Answer the Teacher</b> · Ngày 3 <b>Yummy Words</b> · Ngày 4 <b>I like…</b> · Ngày 5 <b>Fix my mistakes</b>.</p>
+<p>Dễ nhầm: <b>冰淇淋 bīngqílín</b> — “qí” nghe như “chí” nhưng viết <b>q</b>. <b>没有 méiyǒu</b> = không có (trả lời “不” là sai).</p>
+<p>Trò chơi 5 phút ở nhà: bày táo, bánh, kem (hoặc hình vẽ) lên bàn. Bố mẹ hỏi <b>你喜欢什么？</b>, con cầm món mình thích và nói <b>我喜欢…</b>. Sau đó chỉ ảnh gia đình, hỏi <b>你有哥哥吗？</b> → con trả lời <b>有 / 没有</b>.</p>
+</details>
+</main>
+<script>
+// ---------- data: every option = [audioId, pinyin, picture/char] ; first option is correct ----------
+const A = id => `audio/panda6/${id}.mp3`;
+const SOUNDS = [
+  {l:"bàba", pic:"👨", ex:"爸爸", id:"bb", tip:"dad", vi:"bố"},
+  {l:"māma", pic:"👩", ex:"妈妈", id:"mm", tip:"mum", vi:"mẹ"},
+  {l:"gēge", pic:"👦", ex:"哥哥", id:"gg", tip:"older brother", vi:"anh trai"},
+  {l:"jiějie", pic:"👧", ex:"姐姐", id:"jj", tip:"older sister", vi:"chị gái"},
+  {l:"dìdi", pic:"👶", ex:"弟弟", id:"dd", tip:"younger brother", vi:"em trai"},
+  {l:"mèimei", pic:"🧒", ex:"妹妹", id:"mei", tip:"younger sister", vi:"em gái"},
+  {l:"jiā", pic:"🏠", ex:"家", id:"jia", tip:"home, family", vi:"nhà"},
+  {l:"yǒu", pic:"✅", ex:"有", id:"you", tip:"have", vi:"có"},
+  {l:"méiyǒu", pic:"🚫", ex:"没有", id:"my", tip:"don't have", vi:"không có"},
+  {l:"píngguǒ", pic:"🍎", ex:"苹果", id:"pg", tip:"apple", vi:"quả táo"},
+  {l:"dàngāo", pic:"🎂", ex:"蛋糕", id:"dg", tip:"cake", vi:"bánh ngọt"},
+  {l:"kělè", pic:"🥤", ex:"可乐", id:"kl", tip:"coke", vi:"nước cô-ca"},
+  {l:"bīngqílín", pic:"🍦", ex:"冰淇淋", id:"bql", tip:"ice-cream", vi:"kem"},
+  {l:"xǐhuān", pic:"❤️", ex:"喜欢", id:"xh", tip:"like", vi:"thích"}
+];
+const F={bb:["bàba","👨"],mm:["māma","👩"],gg:["gēge","👦"],jj:["jiějie","👧"],dd:["dìdi","👶"],mei:["mèimei","🧒"],pg:["píngguǒ","🍎"],dg:["dàngāo","🎂"],kl:["kělè","🥤"],bql:["bīngqílín","🍦"]};
+const pk=(a)=>a.map(k=>[k,F[k][0],F[k][1]]);
+const SETS = {
+  fam: {icon:"👨‍👩‍👦", name:"Family Words", sub:"Review: 爸爸 妈妈 哥哥…", items:[
+    {id:"bb", hz:"爸爸", pic:"👨", en:"dad", vi:"bố", opts:pk(["bb","mm","gg","dd"])},
+    {id:"mm", hz:"妈妈", pic:"👩", en:"mum", vi:"mẹ", opts:pk(["mm","mei","bb","jj"])},
+    {id:"gg", hz:"哥哥", pic:"👦", en:"older brother", vi:"anh trai", opts:pk(["gg","dd","jj","bb"])},
+    {id:"jj", hz:"姐姐", pic:"👧", en:"older sister", vi:"chị gái", opts:pk(["jj","mei","mm","gg"])},
+    {id:"dd", hz:"弟弟", pic:"👶", en:"younger brother", vi:"em trai", opts:pk(["dd","gg","mei","bb"])},
+    {id:"mei", hz:"妹妹", pic:"🧒", en:"younger sister", vi:"em gái", opts:pk(["mei","jj","mm","dd"])},
+    {id:"jia", kind:"mean", hz:"家", py:"jiā", en:"home", vi:"nhà", opts:[["jia","nhà","🏠"],["you","có","✅"],["my","không có","🚫"],["xh","thích","❤️"]]},
+    {id:"you", kind:"mean", hz:"有", py:"yǒu", en:"have", vi:"có", opts:[["you","có","✅"],["my","không có","🚫"],["jia","nhà","🏠"],["xh","thích","❤️"]]},
+    {id:"my", kind:"mean", hz:"没有", py:"méiyǒu", en:"don't have", vi:"không có", opts:[["my","không có","🚫"],["you","có","✅"],["xh","thích","❤️"],["jia","nhà","🏠"]]}
+  ]},
+  qa: {icon:"💬", name:"Answer the Teacher", sub:"你有哥哥吗? 有 / 没有", items:[
+    {id:"q_gg", kind:"mean", hz:"你有哥哥吗？", py:"Nǐ yǒu gēge ma?", en:"Do you have an older brother?", vi:"Con có anh trai không?", opts:[["y_gg","Wǒ yǒu gēge.","✅👦"],["y_jj","Wǒ yǒu jiějie.","✅👧"],["y_dd","Wǒ yǒu dìdi.","✅👶"]], ans:"y_gg", say:"Wǒ yǒu gēge.", sayhz:"我有哥哥。"},
+    {id:"q_jj", kind:"mean", hz:"你有姐姐吗？", py:"Nǐ yǒu jiějie ma?", en:"Do you have an older sister?", vi:"Con có chị gái không?", opts:[["n_jj","Wǒ méiyǒu jiějie.","🚫👧"],["n_mei","Wǒ méiyǒu mèimei.","🚫🧒"],["n_gg","Wǒ méiyǒu gēge.","🚫👦"]], say:"Wǒ méiyǒu jiějie.", sayhz:"我没有姐姐。"},
+    {id:"q_mei", kind:"mean", hz:"你有妹妹吗？", py:"Nǐ yǒu mèimei ma?", en:"Do you have a younger sister?", vi:"Con có em gái không?", opts:[["n_mei","Wǒ méiyǒu mèimei.","🚫🧒"],["n_dd","Wǒ méiyǒu dìdi.","🚫👶"],["n_jj","Wǒ méiyǒu jiějie.","🚫👧"]], say:"Wǒ méiyǒu mèimei.", sayhz:"我没有妹妹。"},
+    {id:"q_dd", kind:"mean", hz:"你有弟弟吗？", py:"Nǐ yǒu dìdi ma?", en:"Do you have a younger brother?", vi:"Con có em trai không?", opts:[["n_dd","Wǒ méiyǒu dìdi.","🚫👶"],["n_gg","Wǒ méiyǒu gēge.","🚫👦"],["y_mei","Wǒ yǒu mèimei.","✅🧒"]], say:"Wǒ méiyǒu dìdi.", sayhz:"我没有弟弟。"},
+    {id:"q_jkr", kind:"mine", hz:"你家有几口人？", py:"Nǐ jiā yǒu jǐ kǒu rén?", en:"How many people are in your family?", vi:"Nhà con có mấy người?",
+      opts:[["a_4","Wǒ jiā yǒu sì kǒu rén.","👨‍👩‍👦‍👦 4"],["a_3","Wǒ jiā yǒu sān kǒu rén.","👨‍👩‍👦 3"],["a_5","Wǒ jiā yǒu wǔ kǒu rén.","5"],["a_6","Wǒ jiā yǒu liù kǒu rén.","6"]]}
+  ]},
+  food: {icon:"🍦", name:"Yummy Words", sub:"apple · cake · coke · ice-cream", items:[
+    {id:"pg", hz:"苹果", pic:"🍎", en:"apple", vi:"quả táo", opts:pk(["pg","dg","kl","bql"])},
+    {id:"dg", hz:"蛋糕", pic:"🎂", en:"cake", vi:"bánh ngọt", opts:pk(["dg","pg","bql","kl"])},
+    {id:"kl", hz:"可乐", pic:"🥤", en:"coke", vi:"nước cô-ca", opts:pk(["kl","dg","pg","bql"])},
+    {id:"bql", hz:"冰淇淋", pic:"🍦", en:"ice-cream", vi:"kem", opts:pk(["bql","kl","dg","pg"])},
+    {id:"pg2", sid:"pg", kind:"mean", hz:"苹果", py:"píngguǒ", en:"apple", vi:"quả táo", opts:[["pg","apple","🍎"],["dg","cake","🎂"],["kl","coke","🥤"],["bql","ice-cream","🍦"]]},
+    {id:"bql2", sid:"bql", kind:"mean", hz:"冰淇淋", py:"bīngqílín", en:"ice-cream", vi:"kem", opts:[["bql","ice-cream","🍦"],["pg","apple","🍎"],["kl","coke","🥤"],["dg","cake","🎂"]]},
+    {id:"xh", kind:"mean", hz:"喜欢", py:"xǐhuān", en:"like", vi:"thích", opts:[["xh","like ❤️","❤️"],["you","have","✅"],["my","don't have","🚫"],["jia","home","🏠"]]}
+  ]},
+  like: {icon:"❤️", name:"I like…", sub:"我喜欢冰淇淋!", items:[
+    {id:"l_bql", kind:"mean", hz:"我喜欢冰淇淋。", py:"Wǒ xǐhuān bīngqílín.", en:"I like ice-cream.", vi:"Con thích kem.", opts:[["l_bql","I like ice-cream.","🍦"],["l_dg","I like cake.","🎂"],["l_kl","I like coke.","🥤"],["l_pg","I like apples.","🍎"]]},
+    {id:"l_pg", kind:"mean", hz:"我喜欢苹果。", py:"Wǒ xǐhuān píngguǒ.", en:"I like apples.", vi:"Con thích táo.", opts:[["l_pg","I like apples.","🍎"],["l_kl","I like coke.","🥤"],["l_bql","I like ice-cream.","🍦"],["l_dg","I like cake.","🎂"]]},
+    {id:"l_dg", kind:"mean", hz:"我喜欢蛋糕。", py:"Wǒ xǐhuān dàngāo.", en:"I like cake.", vi:"Con thích bánh ngọt.", opts:[["l_dg","I like cake.","🎂"],["l_pg","I like apples.","🍎"],["l_bql","I like ice-cream.","🍦"],["l_kl","I like coke.","🥤"]]},
+    {id:"l_kl", kind:"mean", hz:"我喜欢可乐。", py:"Wǒ xǐhuān kělè.", en:"I like coke.", vi:"Con thích cô-ca.", opts:[["l_kl","I like coke.","🥤"],["l_dg","I like cake.","🎂"],["l_pg","I like apples.","🍎"],["l_bql","I like ice-cream.","🍦"]]},
+    {id:"lc_bql", hz:"🍦", pic:"🍦", en:"I like ice-cream.", vi:"Con thích kem.", ask:"How do you say “I like ice-cream”?", opts:[["l_bql","Wǒ xǐhuān bīngqílín."],["l_kl","Wǒ xǐhuān kělè."],["l_dg","Wǒ xǐhuān dàngāo."]]},
+    {id:"lc_pg", hz:"🍎", pic:"🍎", en:"I like apples.", vi:"Con thích táo.", ask:"How do you say “I like apples”?", opts:[["l_pg","Wǒ xǐhuān píngguǒ."],["l_dg","Wǒ xǐhuān dàngāo."],["l_bql","Wǒ xǐhuān bīngqílín."]]},
+    {id:"q_xh", kind:"mine", hz:"你喜欢什么？", py:"Nǐ xǐhuān shénme?", en:"What do you like?", vi:"Con thích gì?",
+      opts:[["l_bql","Wǒ xǐhuān bīngqílín.","🍦"],["l_dg","Wǒ xǐhuān dàngāo.","🎂"],["l_pg","Wǒ xǐhuān píngguǒ.","🍎"],["l_kl","Wǒ xǐhuān kělè.","🥤"]]}
+  ]}
+};
+
+// ---------- tips ----------
+const TIPS = {
+  q:["It sounds like Vietnamese “ch”, but we WRITE q.","Nghe giống “ch” nhưng viết là q."],
+  j:["Soft “ch”, no air → j.","“ch” nhẹ, không bật hơi → j."],
+  x:["Smile and hiss → x (not s, not sh).","Cười và xì hơi → x."],
+  h:["Pinyin has no kh — just h.","Pinyin không có kh, chỉ có h."],
+  b:["Sounds like Vietnamese “p”, but we WRITE b.","Nghe như “p” tiếng Việt nhưng viết b."],
+  p:["p has a big puff of air.","p bật hơi mạnh."],
+  zh:["Curl your tongue → zh.","Cong lưỡi → zh."], ch:["Curl tongue + air → ch.","Cong lưỡi, bật hơi → ch."],
+  sh:["Curl your tongue → sh.","Cong lưỡi → sh."], s:["Flat tongue → s.","Lưỡi thẳng → s."],
+  z:["Flat tongue → z.","Lưỡi thẳng → z."], c:["Flat tongue + air → c.","Lưỡi thẳng, bật hơi → c."]
+};
+const TONE_SHAPE = ["","➡️ tone 1: high and flat","↗️ tone 2: goes up","↘️↗️ tone 3: down, then up","⬇️ tone 4: falls down"];
+const TONE_VI = ["","Thanh 1: ngang, cao","Thanh 2: đi lên","Thanh 3: xuống rồi lên","Thanh 4: rơi mạnh xuống"];
+const REV = {}; Object.entries({a:"āáǎà",e:"ēéěè",i:"īíǐì",o:"ōóǒò",u:"ūúǔù"}).forEach(([b,s])=>[...s].forEach((c,i)=>REV[c]=[b,i+1]));
+const syl = s => s.toLowerCase().split(/\s+/).map(t=>{let b="",tone=0;for(const c of t){if(REV[c]){b+=REV[c][0];tone=REV[c][1]}else b+=c}return{b,tone}});
+const INITS=["zh","ch","sh","b","p","m","f","d","t","n","l","g","k","h","j","q","x","z","c","s","r","y","w"];
+const ini = b => INITS.find(i=>b.startsWith(i))||"";
+function why(right, picked){
+  const R=syl(right), P=syl(picked), out=[];
+  R.forEach((r,k)=>{ const p=P[k]; if(!p) return;
+    if (ini(r.b)!==ini(p.b) && TIPS[ini(r.b)]) out.push(TIPS[ini(r.b)]);
+    else if (r.b!==p.b) out.push([`Listen to the end of the sound: ${r.b}.`,`Nghe kỹ phần vần: ${r.b}.`]);
+    if (r.tone && p.tone && r.tone!==p.tone) out.push([TONE_SHAPE[r.tone], TONE_VI[r.tone]]);
+  });
+  return out.slice(0,2);
+}
+const colorIni = py => py.replace(/(^|\s)(zh|ch|sh|[bpmfdtnlgkhjqxzcsrw])/gi,'$1<span class="ini">$2</span>');
+
+// ---------- state ----------
+const KEY="stormy-panda6";
+let LS; try{LS=window.localStorage;LS.getItem(KEY)}catch(e){LS={getItem:()=>null,setItem:()=>{}}}
+const S=Object.assign({stars:0,miss:{}},JSON.parse(LS.getItem(KEY)||"{}"));
+const save=()=>{LS.setItem(KEY,JSON.stringify(S));document.getElementById("stars").textContent="⭐ "+S.stars;};
+let cur=null;
+const audio=new Audio();
+let playingEl=null;
+function play(id,slow,el){
+  audio.src=A(id); audio.playbackRate=slow?0.7:1; audio.play().catch(()=>{});
+  if(playingEl) playingEl.classList.remove("playing");
+  playingEl=el||null; if(el){el.classList.add("playing");}
+}
+audio.onended=()=>{ if(playingEl){playingEl.classList.remove("playing");playingEl=null;} };
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function playP(id){return new Promise(r=>{audio.src=A(id);audio.playbackRate=1;audio.onended=()=>{if(playingEl){playingEl.classList.remove("playing");playingEl=null;}r()};audio.play().catch(r)});}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const view=h=>document.getElementById("view").innerHTML=h;
+
+function tabs(){
+  const n=Object.keys(S.miss).length;
+  const t=[`<button class="tab ${cur&&cur.set==="cards"?"on":""}" onclick="cards()"><b>🃏 Word Cards</b><small>Tap, listen, say</small></button>`]
+   .concat(Object.entries(SETS).map(([k,s])=>`<button class="tab ${cur&&cur.set===k?"on":""}" onclick="start('${k}')"><b>${s.icon} ${s.name}</b><small>${s.sub}</small></button>`));
+  t.push(`<button class="tab ${cur&&cur.set==="fix"?"on":""}" onclick="start('fix')"><b>🔁 Fix my mistakes</b><small>${n?n+" to practise":"No mistakes yet!"}</small></button>`);
+  document.getElementById("tabs").innerHTML=t.join("");
+}
+function cards(){
+  cur={set:"cards"}; tabs();
+  view(`<div class="card"><p class="q">🃏 Tap a card. Listen. Say it 3 times!</p><p class="vi">Chạm thẻ, nghe, nói theo 3 lần.</p>
+  <div class="sounds">${SOUNDS.map(s=>`<button class="opt" onclick="play('${s.id}',0,this)"><div class="pic">${s.pic}</div><div class="py" style="font-size:24px">${s.l}</div><div class="sub"><b>${s.ex}</b><br>${s.tip}<br><i>${s.vi}</i></div></button>`).join("")}</div>
+  <p class="hint">Tricky: <b>bīngqílín</b> = b + <b>q</b> (not ch!) · <b>kělè</b> tone 3 + tone 4</p></div>`);
+}
+function start(k){
+  let list;
+  if(k==="fix"){
+    list=Object.keys(S.miss).map(key=>{const[s,id]=key.split("/");const it=(SETS[s]||{items:[]}).items.find(x=>x.id===id);return it&&Object.assign({_set:s},it)}).filter(Boolean);
+    if(!list.length){cur={set:"fix"};tabs();view(`<div class="card done"><div class="big">😺🎉</div><p class="q">No mistakes to fix. Super!</p><p class="vi">Không còn câu sai nào. Giỏi lắm!</p></div>`);return;}
+    list=shuffle(list);
+  } else { const s=SETS[k]; list=s.items.map(x=>Object.assign({_set:k},x)); if(s.pick) list=shuffle(list).slice(0,s.pick); }
+  cur={set:k,list,i:0,right:0}; tabs(); ask();
+}
+function ask(){
+  const it=cur.list[cur.i], n=cur.list.length, s=SETS[cur.set]; const sid=it.sid||it.id;
+  cur.sel=null; cur.done=false; cur.tries=0;
+  cur.order=shuffle(it.opts.map((o,k)=>k));
+  let top=`<div class="prog"><i style="width:${cur.i/n*100}%"></i></div><div class="row" style="justify-content:space-between"><span class="tag">${cur.i+1} / ${n}</span><span>✅ ${cur.right}</span></div>`;
+  if(s&&s.video&&cur.i===0) top+=`<div class="video" style="margin-top:12px"><iframe src="https://www.youtube-nocookie.com/embed/${s.video}" allowfullscreen title="你家有几口人"></iframe></div><p>Watch the video first! <i>Xem video trước nhé.</i></p>`;
+  let q, prompt;
+  if(it.ask){ q=it.ask; prompt=`<span style="font-size:70px">${it.pic}</span>`; }
+  else if(it.kind==="mean"){ q=it._set==="qa"?"💬 Teacher asks… Tap to hear the answers, then choose.":it._set==="like"?"🎧 Listen. What does it mean?":"What does it mean? Tap to hear, then choose."; prompt=`<span class="hz">${it.hz}</span><button class="play" onclick="play('${sid}')">🔊</button>`; }
+  else if(it.kind==="mine"){ q="Teacher asks… Answer about YOU!"; prompt=`<span class="hz" style="font-size:32px">${it.hz}</span><button class="play" onclick="play('${sid}')">🔊</button>`; }
+  else if(it.tone){ q="🎵 Listen. Which tone is it?"; prompt=`<button class="play" onclick="play('${sid}')">🔊</button><button class="play slow" onclick="play('${sid}',1)">🐢</button>`; }
+  else { q="🎧 Listen. Which one is it?"; prompt=`<span style="font-size:60px">${it.pic}</span><button class="play" onclick="play('${sid}')">🔊</button><button class="play slow" onclick="play('${sid}',1)">🐢</button>`; }
+  const opt=(k)=>{const o=it.opts[k];
+    const pic = it.kind==="mean"||it.kind==="mine"||it._set==="fam"||it._set==="food" ? `<div class="pic">${o[2]||""}</div>` : it.tone ? `<div class="pic">${["","➡️","↗️","↘️↗️","⬇️"][syl(o[1])[0].tone]}</div>` : "";
+    const sub = it.tone ? `<div class="sub">${o[2]||""}</div>` : "";
+    const main = it.kind==="mean" ? o[1] : colorIni(o[1]);
+    return `<button class="opt" id="o${k}" onclick="tap(${k})">${pic}<div class="py">${main}</div>${sub}</button>`;};
+  view(`<div class="card">${top}<p class="q">${q}</p><div class="prompt">${prompt}</div>
+    <div class="opts">${cur.order.map(opt).join("")}</div>
+    <p class="hint">👆 Tap each card to hear it · <i>Chạm từng thẻ để nghe</i></p>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="go" onclick="check()" disabled>Check ✔</button></div><div id="fb"></div></div>`);
+  setTimeout(()=>play(sid),350);
+}
+function tap(k){
+  const it=cur.list[cur.i];
+  play(it.opts[k][0],0,document.getElementById("o"+k));
+  if(cur.done) return;
+  document.querySelectorAll(".opt").forEach(e=>e.classList.remove("sel"));
+  document.getElementById("o"+k).classList.add("sel");
+  cur.sel=k; document.getElementById("go").disabled=false;
+}
+async function check(){
+  if(cur.done) return next();
+  const it=cur.list[cur.i], k=cur.sel; if(k==null) return; const sid=it.sid||it.id;
+  const key=it._set+"/"+it.id;
+  if(it.kind==="mine"){ // any answer is fine: it's about Peter's own family
+    cur.done=true; cur.right++; S.stars++; save();
+    document.getElementById("o"+k).classList.add("right");
+    return sayIt(it.opts[k][0], it.opts[k][1], "", it.opts[k][2], true);
+  }
+  const ok = k===0;
+  cur.tries++;
+  document.getElementById("o"+k).classList.add(ok?"right":"wrong");
+  if(ok){
+    cur.done=true; if(cur.tries===1){cur.right++; S.stars++; delete S.miss[key];} save();
+    const word = it.say||(it.kind==="mean"&&it._set!=="like" ? it.py : it.opts[0][1]);
+    sayIt(it._set==="qa"||it.ask?it.opts[0][0]:sid, word, it.sayhz||(it.ask?"":it.hz), it.pic||it.opts[0][2]||"", false, it.en&&`${it.en} · ${it.vi}`);
+  } else {
+    S.miss[key]=1; save();
+    const tips = it.kind==="mean" ? [["Not this one. Listen to the Chinese again!","Chưa đúng. Nghe lại tiếng Trung nhé!"]] : why(it.opts[0][1], it.opts[k][1]);
+    document.getElementById("fb").innerHTML=`<div class="fb bad"><b>❌ Oops! Listen: “${it.kind==="mean"?it.opts[k][1]:it.opts[k][1]}” is different.</b>${tips.map(t=>`<div>• ${t[0]}<span class="vi">${t[1]}</span></div>`).join("")}<div style="margin-top:6px">Try again! <i>Thử lại nhé!</i></div></div>`;
+    document.getElementById("go").disabled=true;
+    await playP(it.opts[k][0]); await wait(400); play(it.ask?it.opts[0][0]:sid);
+  }
+}
+async function sayIt(id, word, hz, pic, mine, mean){
+  const fb=document.getElementById("fb");
+  fb.innerHTML=`<div class="fb ok"><b>✅ ${mine?"Great answer!":"Correct! ⭐ +1"}</b> ${cur.tries>1?"<span class='vi'>(Lần sau chọn đúng ngay nhé!)</span>":""}
+   <div class="say"><div class="big">${pic||"😺"}</div><div class="word">${colorIni(word)}</div><div style="font-size:28px">${hz}</div>${mean?`<div class="vi">${mean}</div>`:""}
+   <p><b>🎤 Say it with Stormy — 3 times!</b><span class="vi">Nói theo Stormy 3 lần, thật to!</span></p>
+   <div class="dots" id="dots">⚪⚪⚪</div>
+   <div class="row" style="justify-content:center"><button class="btn alt" onclick="echo('${id}')">🔁 Again</button></div></div></div>`;
+  document.getElementById("go").textContent = cur.i+1<cur.list.length ? "Next ➜" : "Finish 🏁";
+  document.getElementById("go").disabled=false;
+  echo(id);
+}
+async function echo(id){
+  const d=document.getElementById("dots");
+  for(let r=0;r<3;r++){ if(!document.getElementById("dots")) return;
+    d.textContent="🟢".repeat(r)+"🔊"+"⚪".repeat(2-r); await playP(id);
+    d.textContent="🟢".repeat(r)+"🎤"+"⚪".repeat(2-r); await wait(1900);
+  }
+  d.textContent="🟢🟢🟢";
+}
+function next(){
+  cur.i++; if(cur.i<cur.list.length) return ask();
+  const n=cur.list.length, pct=Math.round(cur.right/n*100); tabs();
+  view(`<div class="card done"><div class="big">${pct>=80?"😺🏆":pct>=50?"😺👍":"😺💪"}</div><p class="q">${cur.right} / ${n} right first time</p>
+   <p>${pct>=80?"Amazing! Stormy gives you a mint-chocolate ice cream 🍦":"Keep going! Practise your mistakes and try again."}<span class="vi">${pct>=80?"Tuyệt vời!":"Cố lên! Ôn lại câu sai rồi làm lại nhé."}</span></p>
+   <div class="row" style="justify-content:center"><button class="btn" onclick="start('${cur.set}')">Play again</button>${Object.keys(S.miss).length?`<button class="btn alt" onclick="start('fix')">🔁 Fix my mistakes</button>`:""}</div></div>`);
+}
+save(); tabs();
+view(`<div class="card"><p class="q">Hi Tiger! 🐯 Panda Fun 6 with Stormy: family + yummy food!</p>
+<p>1️⃣ Listen 🔊 &nbsp; 2️⃣ Tap the cards to hear each one &nbsp; 3️⃣ Choose &nbsp; 4️⃣ Say it 3 times 🎤</p>
+<p class="vi">Nghe → chạm từng thẻ để nghe → chọn → nói theo 3 lần. Bắt đầu với 🃏 Word Cards nhé!</p></div>`);
+</script>
+</body>
+</html>
