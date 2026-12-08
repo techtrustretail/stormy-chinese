@@ -3,303 +3,313 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Panda Fun 6 Review</title>
+<title>Peter's Christmas Birthday</title>
 <style>
-:root{--mint:#c8f3e3;--choc:#5b3a29;--ink:#2d2a3a;--soft:#fffaf3;--sky:#a2d2ff;--pink:#ffc8dd}
+:root{--mint:#c8f3e3;--choc:#5b3a29;--ink:#2d2a3a;--soft:#fffaf3;--sky:#a2d2ff;--pink:#ffc8dd;--red:#d83a3a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#dff7ee,#fff6ec);color:var(--ink);min-height:100vh}
-header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--choc);color:#fff}
-header h1{font-size:20px;margin:0;flex:1}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--choc);color:#fff;position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0;flex:1}
 header a{color:#fff;text-decoration:none;font-size:24px}
 .stars{background:#fff3;padding:4px 10px;border-radius:20px;font-weight:700}
-main{max-width:780px;margin:0 auto;padding:16px}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
-.tab{border:3px solid transparent;background:#fff;border-radius:18px;padding:12px;text-align:left;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #0001;color:var(--ink)}
-.tab b{display:block;font-size:17px;margin-bottom:2px}
+.hzbtn{background:#fff3;border:none;color:#fff;border-radius:14px;padding:6px 10px;font-size:15px;font-weight:700}
+main{max-width:800px;margin:0 auto;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.tab{border:3px solid transparent;background:#fff;border-radius:16px;padding:10px;text-align:left;font-size:13px;cursor:pointer;box-shadow:0 3px 0 #0001;color:var(--ink)}
+.tab b{display:block;font-size:16px}
+.tab small{color:#888}
 .tab.on{border-color:var(--choc);background:var(--mint)}
-.tab small{color:#666}
-.card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 4px 0 #0001;margin-bottom:16px}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.q{font-size:21px;font-weight:700;margin:6px 0 12px}
-.prompt{display:flex;align-items:center;gap:16px;justify-content:center;margin:8px 0 18px}
-.hz{font-size:46px;letter-spacing:4px}
-.play{font-size:34px;border:none;border-radius:50%;width:84px;height:84px;background:var(--sky);cursor:pointer;box-shadow:0 5px 0 #6aa9e0}
-.play.slow{width:60px;height:60px;font-size:24px;background:#d7ecff;box-shadow:0 4px 0 #9cc6ee}
-.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.opt{border:4px solid #eee;background:var(--soft);border-radius:22px;padding:14px 8px;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink);transition:transform .1s}
-.opt:active{transform:scale(.96)}
-.opt .pic{font-size:46px;line-height:1.1}
-.opt .py{font-size:30px;font-weight:700;margin-top:6px}
-.opt .sub{font-size:15px;color:#777;margin-top:2px}
-.opt.sel{border-color:#6aa9e0;background:#eaf4ff}
-.opt.right{border-color:#2fb36a;background:#e3f8ea}
-.opt.wrong{border-color:#e07062;background:#fdecea;opacity:.75}
-.opt.playing{box-shadow:0 0 0 6px #ffe07a}
-.ini{color:#d1495b}
-.hint{color:#888;text-align:center;margin:12px 0 0;font-size:15px}
-.btn{font-size:21px;font-weight:700;padding:14px 26px;border-radius:18px;border:none;cursor:pointer;background:var(--choc);color:#fff;box-shadow:0 4px 0 #3a2418}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 4px 0 #0001;margin-bottom:14px}
+.q{font-size:20px;font-weight:700;margin:4px 0 8px}
+.vi{color:#666;font-style:italic;display:block;font-size:15px;margin-top:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font-size:19px;font-weight:700;padding:12px 22px;border-radius:16px;border:none;cursor:pointer;background:var(--choc);color:#fff;box-shadow:0 4px 0 #3a2418;font-family:inherit}
 .btn:disabled{opacity:.35}
 .btn.alt{background:#eee;color:var(--ink);box-shadow:0 4px 0 #ccc}
-.fb{margin-top:16px;padding:16px;border-radius:18px;font-size:18px;line-height:1.45}
+.btn.mic{background:var(--red);box-shadow:0 4px 0 #8f2020}
+.play{font-size:26px;border:none;border-radius:50%;width:56px;height:56px;background:var(--sky);cursor:pointer;box-shadow:0 4px 0 #6aa9e0;flex:none}
+/* text */
+.tx{font-size:24px;line-height:2.1;word-break:keep-all}
+.w{display:inline-block;margin:0 3px}
+ruby{ruby-position:over}
+rt{font-size:13px;color:#a06b4f}
+.kh{font-size:30px;color:#c0392b}
+.gap{display:inline-block;min-width:90px;border-bottom:4px solid #e5c84a;text-align:center;margin:0 4px;color:#2fb36a;font-weight:700}
+/* story */
+.scene{font-size:44px;text-align:center;letter-spacing:6px}
+.line{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:16px;margin:6px 0;cursor:pointer;border:2px solid transparent}
+.line.P{background:#eef6ff}.line.S{background:#f3f0ff}.line.L{background:#fff0f6}.line.I{background:#fff8e1}
+.line.playing{border-color:#e5c84a}
+.who{flex:none;text-align:center;width:56px;font-size:30px}
+.who small{display:block;font-size:12px;font-weight:700}
+.en{display:none;color:#555;font-size:15px;font-style:italic}
+.show-en .en{display:block}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.opt{border:4px solid #eee;background:var(--soft);border-radius:18px;padding:14px 8px;cursor:pointer;text-align:center;font-size:21px;font-weight:700;color:var(--ink);font-family:inherit}
+.opt.sel{border-color:#6aa9e0;background:#eaf4ff}
+.opt.right{border-color:#2fb36a;background:#e3f8ea}
+.opt.wrong{border-color:#e07062;background:#fdecea;opacity:.7}
+.fb{margin-top:14px;padding:14px;border-radius:16px;font-size:17px;line-height:1.45}
 .fb.ok{background:#e3f8ea;border:2px solid #9ad8b0}
 .fb.bad{background:#fdecea;border:2px solid #f1aaa2}
-.vi{color:#555;font-style:italic;display:block;margin-top:3px;font-size:16px}
-.say{margin-top:14px;background:#fff8d6;border:2px dashed #e5c84a;padding:14px;border-radius:16px;text-align:center}
-.say .big{font-size:60px}
-.say .word{font-size:34px;font-weight:700}
-.dots{font-size:30px;letter-spacing:8px}
-.prog{height:12px;background:#eee;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.prog{height:10px;background:#eee;border-radius:8px;overflow:hidden;margin-bottom:10px}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,#7bdcb5,#5b3a29)}
 .tag{display:inline-block;background:var(--pink);border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
-.done{text-align:center}
-.done .big{font-size:64px}
-.parent{background:#fff;border-radius:22px;padding:18px;font-size:15px;line-height:1.55}
-table{border-collapse:collapse;width:100%;font-size:15px}
-td,th{border:1px solid #eee;padding:6px 8px;text-align:left}
-.video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;margin-bottom:12px}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.cat{display:inline-block;animation:bob 1.6s infinite}
+/* build */
+.slots{min-height:70px;border:3px dashed #cbbfb4;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{border:none;border-radius:14px;padding:8px 14px;background:#ffe9b8;box-shadow:0 4px 0 #e0b65a;font-size:22px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.tile.used{visibility:hidden}
+.slots .tile{background:#d9f2e6;box-shadow:0 4px 0 #8fcfae}
+/* mic */
+.micbox{background:#fff8d6;border:2px dashed #e5c84a;padding:14px;border-radius:16px;text-align:center;margin-top:12px}
+.heard{font-size:18px;margin-top:8px}
+.parent{background:#fff;border-radius:20px;padding:16px;font-size:15px;line-height:1.55}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #eee;padding:5px 7px;text-align:left}
+.done{text-align:center}.done .big{font-size:60px}
 </style>
 </head>
 <body>
 <header>
-  <a href="./" title="Back to Stormy's Chinese Island">🏝️</a>
-  <span class="cat" style="font-size:32px">🐱☁️</span>
-  <h1>Panda Fun 6 Review</h1>
+  <a href="./" title="Stormy's Chinese Island">🏝️</a>
+  <h1>🎄 Peter's Christmas Birthday</h1>
+  <button class="hzbtn" id="hzb" onclick="toggleHz()">汉字</button>
   <span class="stars" id="stars">⭐ 0</span>
 </header>
 <main>
   <div class="tabs" id="tabs"></div>
   <div id="view"></div>
-  <details class="parent" style="margin-top:20px">
-    <summary><b>👨‍👩‍👦 Góc bố mẹ (tiếng Việt)</b></summary>
-    <h3>Bài Panda Fun Unit 6 (cô yêu cầu)</h3>
-<p>Ôn từ gia đình + câu <b>你家有几口人？</b> · Từ mới <b>苹果 táo, 蛋糕 bánh, 可乐 cô-ca, 冰淇淋 kem</b> · Mẫu câu <b>我喜欢… (I like…)</b>.</p>
-<p>Cách học: con <b>không phải viết</b>. Nghe 🔊 → chạm từng thẻ để nghe → chọn → <b>Check</b> → nói theo Stormy 3 lần. Câu sai tự vào <b>🔁 Fix my mistakes</b>.</p>
-<p>Lịch gợi ý (10–15 phút/ngày): Ngày 1 <b>Word Cards</b> + <b>Family Words</b> · Ngày 2 <b>Answer the Teacher</b> · Ngày 3 <b>Yummy Words</b> · Ngày 4 <b>I like…</b> · Ngày 5 <b>Fix my mistakes</b>.</p>
-<p>Dễ nhầm: <b>冰淇淋 bīngqílín</b> — “qí” nghe như “chí” nhưng viết <b>q</b>. <b>没有 méiyǒu</b> = không có (trả lời “不” là sai).</p>
-<p>Trò chơi 5 phút ở nhà: bày táo, bánh, kem (hoặc hình vẽ) lên bàn. Bố mẹ hỏi <b>你喜欢什么？</b>, con cầm món mình thích và nói <b>我喜欢…</b>. Sau đó chỉ ảnh gia đình, hỏi <b>你有哥哥吗？</b> → con trả lời <b>有 / 没有</b>.</p>
-</details>
+  <details class="parent" style="margin-top:18px">
+    <summary><b>👨‍👩‍👦 Góc bố mẹ — Giáo trình Panda Fun 6 (5 ngày, 15 phút/ngày)</b></summary>
+    <p><b>Mục tiêu của cô:</b> ôn gia đình + 你家有几口人 · từ mới 苹果 蛋糕 可乐 冰淇淋 · mẫu câu 我喜欢… Kết hợp bài cũ: 你好, 我叫…, 几岁, số đếm, 有/没有, 吗, 什么.</p>
+    <table>
+      <tr><th>Ngày</th><th>Phần</th><th>Con làm gì</th></tr>
+      <tr><td>1</td><td>📖 Story</td><td>Nghe truyện 5 cảnh 2 lần: lần 1 bật “English”, lần 2 tắt. Chạm từng câu để nghe lại và nói theo.</td></tr>
+      <tr><td>2</td><td>🕵️ Story Quiz</td><td>Trả lời câu hỏi về truyện. Không có hình gợi ý: phải nhớ và hiểu truyện mới làm được.</td></tr>
+      <tr><td>3</td><td>✏️ Fill the Gap</td><td>Điền từ vào hội thoại. Đáp án sai rất giống đáp án đúng (有/没有, 几/什么/吗, 哥哥/弟弟).</td></tr>
+      <tr><td>4</td><td>🧩 Build it + 🎭 Role-play</td><td>Ghép câu từ thẻ chữ (luôn có 1 thẻ thừa để bẫy). Sau đó đóng vai Peter và nói vào micro.</td></tr>
+      <tr><td>5</td><td>🙋 About Me + 🔁 Fix</td><td>Stormy hỏi thật về gia đình con, con tự nói câu trả lời rồi mới nghe câu mẫu. Cuối cùng làm lại các câu sai.</td></tr>
+    </table>
+    <p><b>Cách hiện chữ:</b> chủ yếu là pinyin. Chữ Hán con đã học (我 叫 人 口 大 小 日 月 木 草 山 水…) hiện bằng chữ Hán màu đỏ, có pinyin nhỏ phía trên. Nút <b>汉字</b> ở góc trên bật chữ Hán cho mọi từ.</p>
+    <p><b>Micro:</b> lần đầu Safari hỏi quyền micro → bấm Cho phép. Máy nghe giọng trẻ em chưa chính xác hoàn toàn, nên điểm chỉ để khích lệ. Quan trọng là con nói to, đủ câu.</p>
+    <p><b>Trò chơi 5 phút ở nhà:</b> bày táo, bánh, kem (hoặc hình vẽ) lên bàn. Bố mẹ đóng vai Stormy hỏi 你喜欢什么？ 你有弟弟吗？ 你家有几口人？, con trả lời cả câu. Nói sai thì bố mẹ “giả vờ không hiểu” để con nói lại.</p>
+  </details>
 </main>
 <script>
-// ---------- data: every option = [audioId, pinyin, picture/char] ; first option is correct ----------
-const A = id => `audio/panda6/${id}.mp3`;
-const SOUNDS = [
-  {l:"bàba", pic:"👨", ex:"爸爸", id:"bb", tip:"dad", vi:"bố"},
-  {l:"māma", pic:"👩", ex:"妈妈", id:"mm", tip:"mum", vi:"mẹ"},
-  {l:"gēge", pic:"👦", ex:"哥哥", id:"gg", tip:"older brother", vi:"anh trai"},
-  {l:"jiějie", pic:"👧", ex:"姐姐", id:"jj", tip:"older sister", vi:"chị gái"},
-  {l:"dìdi", pic:"👶", ex:"弟弟", id:"dd", tip:"younger brother", vi:"em trai"},
-  {l:"mèimei", pic:"🧒", ex:"妹妹", id:"mei", tip:"younger sister", vi:"em gái"},
-  {l:"jiā", pic:"🏠", ex:"家", id:"jia", tip:"home, family", vi:"nhà"},
-  {l:"yǒu", pic:"✅", ex:"有", id:"you", tip:"have", vi:"có"},
-  {l:"méiyǒu", pic:"🚫", ex:"没有", id:"my", tip:"don't have", vi:"không có"},
-  {l:"píngguǒ", pic:"🍎", ex:"苹果", id:"pg", tip:"apple", vi:"quả táo"},
-  {l:"dàngāo", pic:"🎂", ex:"蛋糕", id:"dg", tip:"cake", vi:"bánh ngọt"},
-  {l:"kělè", pic:"🥤", ex:"可乐", id:"kl", tip:"coke", vi:"nước cô-ca"},
-  {l:"bīngqílín", pic:"🍦", ex:"冰淇淋", id:"bql", tip:"ice-cream", vi:"kem"},
-  {l:"xǐhuān", pic:"❤️", ex:"喜欢", id:"xh", tip:"like", vi:"thích"}
-];
-const F={bb:["bàba","👨"],mm:["māma","👩"],gg:["gēge","👦"],jj:["jiějie","👧"],dd:["dìdi","👶"],mei:["mèimei","🧒"],pg:["píngguǒ","🍎"],dg:["dàngāo","🎂"],kl:["kělè","🥤"],bql:["bīngqílín","🍦"]};
-const pk=(a)=>a.map(k=>[k,F[k][0],F[k][1]]);
-const SETS = {
-  fam: {icon:"👨‍👩‍👦", name:"Family Words", sub:"Review: 爸爸 妈妈 哥哥…", items:[
-    {id:"bb", hz:"爸爸", pic:"👨", en:"dad", vi:"bố", opts:pk(["bb","mm","gg","dd"])},
-    {id:"mm", hz:"妈妈", pic:"👩", en:"mum", vi:"mẹ", opts:pk(["mm","mei","bb","jj"])},
-    {id:"gg", hz:"哥哥", pic:"👦", en:"older brother", vi:"anh trai", opts:pk(["gg","dd","jj","bb"])},
-    {id:"jj", hz:"姐姐", pic:"👧", en:"older sister", vi:"chị gái", opts:pk(["jj","mei","mm","gg"])},
-    {id:"dd", hz:"弟弟", pic:"👶", en:"younger brother", vi:"em trai", opts:pk(["dd","gg","mei","bb"])},
-    {id:"mei", hz:"妹妹", pic:"🧒", en:"younger sister", vi:"em gái", opts:pk(["mei","jj","mm","dd"])},
-    {id:"jia", kind:"mean", hz:"家", py:"jiā", en:"home", vi:"nhà", opts:[["jia","nhà","🏠"],["you","có","✅"],["my","không có","🚫"],["xh","thích","❤️"]]},
-    {id:"you", kind:"mean", hz:"有", py:"yǒu", en:"have", vi:"có", opts:[["you","có","✅"],["my","không có","🚫"],["jia","nhà","🏠"],["xh","thích","❤️"]]},
-    {id:"my", kind:"mean", hz:"没有", py:"méiyǒu", en:"don't have", vi:"không có", opts:[["my","không có","🚫"],["you","có","✅"],["xh","thích","❤️"],["jia","nhà","🏠"]]}
-  ]},
-  qa: {icon:"💬", name:"Answer the Teacher", sub:"你有哥哥吗? 有 / 没有", items:[
-    {id:"q_gg", kind:"mean", hz:"你有哥哥吗？", py:"Nǐ yǒu gēge ma?", en:"Do you have an older brother?", vi:"Con có anh trai không?", opts:[["y_gg","Wǒ yǒu gēge.","✅👦"],["y_jj","Wǒ yǒu jiějie.","✅👧"],["y_dd","Wǒ yǒu dìdi.","✅👶"]], ans:"y_gg", say:"Wǒ yǒu gēge.", sayhz:"我有哥哥。"},
-    {id:"q_jj", kind:"mean", hz:"你有姐姐吗？", py:"Nǐ yǒu jiějie ma?", en:"Do you have an older sister?", vi:"Con có chị gái không?", opts:[["n_jj","Wǒ méiyǒu jiějie.","🚫👧"],["n_mei","Wǒ méiyǒu mèimei.","🚫🧒"],["n_gg","Wǒ méiyǒu gēge.","🚫👦"]], say:"Wǒ méiyǒu jiějie.", sayhz:"我没有姐姐。"},
-    {id:"q_mei", kind:"mean", hz:"你有妹妹吗？", py:"Nǐ yǒu mèimei ma?", en:"Do you have a younger sister?", vi:"Con có em gái không?", opts:[["n_mei","Wǒ méiyǒu mèimei.","🚫🧒"],["n_dd","Wǒ méiyǒu dìdi.","🚫👶"],["n_jj","Wǒ méiyǒu jiějie.","🚫👧"]], say:"Wǒ méiyǒu mèimei.", sayhz:"我没有妹妹。"},
-    {id:"q_dd", kind:"mean", hz:"你有弟弟吗？", py:"Nǐ yǒu dìdi ma?", en:"Do you have a younger brother?", vi:"Con có em trai không?", opts:[["n_dd","Wǒ méiyǒu dìdi.","🚫👶"],["n_gg","Wǒ méiyǒu gēge.","🚫👦"],["y_mei","Wǒ yǒu mèimei.","✅🧒"]], say:"Wǒ méiyǒu dìdi.", sayhz:"我没有弟弟。"},
-    {id:"q_jkr", kind:"mine", hz:"你家有几口人？", py:"Nǐ jiā yǒu jǐ kǒu rén?", en:"How many people are in your family?", vi:"Nhà con có mấy người?",
-      opts:[["a_4","Wǒ jiā yǒu sì kǒu rén.","👨‍👩‍👦‍👦 4"],["a_3","Wǒ jiā yǒu sān kǒu rén.","👨‍👩‍👦 3"],["a_5","Wǒ jiā yǒu wǔ kǒu rén.","5"],["a_6","Wǒ jiā yǒu liù kǒu rén.","6"]]}
-  ]},
-  food: {icon:"🍦", name:"Yummy Words", sub:"apple · cake · coke · ice-cream", items:[
-    {id:"pg", hz:"苹果", pic:"🍎", en:"apple", vi:"quả táo", opts:pk(["pg","dg","kl","bql"])},
-    {id:"dg", hz:"蛋糕", pic:"🎂", en:"cake", vi:"bánh ngọt", opts:pk(["dg","pg","bql","kl"])},
-    {id:"kl", hz:"可乐", pic:"🥤", en:"coke", vi:"nước cô-ca", opts:pk(["kl","dg","pg","bql"])},
-    {id:"bql", hz:"冰淇淋", pic:"🍦", en:"ice-cream", vi:"kem", opts:pk(["bql","kl","dg","pg"])},
-    {id:"pg2", sid:"pg", kind:"mean", hz:"苹果", py:"píngguǒ", en:"apple", vi:"quả táo", opts:[["pg","apple","🍎"],["dg","cake","🎂"],["kl","coke","🥤"],["bql","ice-cream","🍦"]]},
-    {id:"bql2", sid:"bql", kind:"mean", hz:"冰淇淋", py:"bīngqílín", en:"ice-cream", vi:"kem", opts:[["bql","ice-cream","🍦"],["pg","apple","🍎"],["kl","coke","🥤"],["dg","cake","🎂"]]},
-    {id:"xh", kind:"mean", hz:"喜欢", py:"xǐhuān", en:"like", vi:"thích", opts:[["xh","like ❤️","❤️"],["you","have","✅"],["my","don't have","🚫"],["jia","home","🏠"]]}
-  ]},
-  like: {icon:"❤️", name:"I like…", sub:"我喜欢冰淇淋!", items:[
-    {id:"l_bql", kind:"mean", hz:"我喜欢冰淇淋。", py:"Wǒ xǐhuān bīngqílín.", en:"I like ice-cream.", vi:"Con thích kem.", opts:[["l_bql","I like ice-cream.","🍦"],["l_dg","I like cake.","🎂"],["l_kl","I like coke.","🥤"],["l_pg","I like apples.","🍎"]]},
-    {id:"l_pg", kind:"mean", hz:"我喜欢苹果。", py:"Wǒ xǐhuān píngguǒ.", en:"I like apples.", vi:"Con thích táo.", opts:[["l_pg","I like apples.","🍎"],["l_kl","I like coke.","🥤"],["l_bql","I like ice-cream.","🍦"],["l_dg","I like cake.","🎂"]]},
-    {id:"l_dg", kind:"mean", hz:"我喜欢蛋糕。", py:"Wǒ xǐhuān dàngāo.", en:"I like cake.", vi:"Con thích bánh ngọt.", opts:[["l_dg","I like cake.","🎂"],["l_pg","I like apples.","🍎"],["l_bql","I like ice-cream.","🍦"],["l_kl","I like coke.","🥤"]]},
-    {id:"l_kl", kind:"mean", hz:"我喜欢可乐。", py:"Wǒ xǐhuān kělè.", en:"I like coke.", vi:"Con thích cô-ca.", opts:[["l_kl","I like coke.","🥤"],["l_dg","I like cake.","🎂"],["l_pg","I like apples.","🍎"],["l_bql","I like ice-cream.","🍦"]]},
-    {id:"lc_bql", hz:"🍦", pic:"🍦", en:"I like ice-cream.", vi:"Con thích kem.", ask:"How do you say “I like ice-cream”?", opts:[["l_bql","Wǒ xǐhuān bīngqílín."],["l_kl","Wǒ xǐhuān kělè."],["l_dg","Wǒ xǐhuān dàngāo."]]},
-    {id:"lc_pg", hz:"🍎", pic:"🍎", en:"I like apples.", vi:"Con thích táo.", ask:"How do you say “I like apples”?", opts:[["l_pg","Wǒ xǐhuān píngguǒ."],["l_dg","Wǒ xǐhuān dàngāo."],["l_bql","Wǒ xǐhuān bīngqílín."]]},
-    {id:"q_xh", kind:"mine", hz:"你喜欢什么？", py:"Nǐ xǐhuān shénme?", en:"What do you like?", vi:"Con thích gì?",
-      opts:[["l_bql","Wǒ xǐhuān bīngqílín.","🍦"],["l_dg","Wǒ xǐhuān dàngāo.","🎂"],["l_pg","Wǒ xǐhuān píngguǒ.","🍎"],["l_kl","Wǒ xǐhuān kělè.","🥤"]]}
-  ]}
-};
-
-// ---------- tips ----------
-const TIPS = {
-  q:["It sounds like Vietnamese “ch”, but we WRITE q.","Nghe giống “ch” nhưng viết là q."],
-  j:["Soft “ch”, no air → j.","“ch” nhẹ, không bật hơi → j."],
-  x:["Smile and hiss → x (not s, not sh).","Cười và xì hơi → x."],
-  h:["Pinyin has no kh — just h.","Pinyin không có kh, chỉ có h."],
-  b:["Sounds like Vietnamese “p”, but we WRITE b.","Nghe như “p” tiếng Việt nhưng viết b."],
-  p:["p has a big puff of air.","p bật hơi mạnh."],
-  zh:["Curl your tongue → zh.","Cong lưỡi → zh."], ch:["Curl tongue + air → ch.","Cong lưỡi, bật hơi → ch."],
-  sh:["Curl your tongue → sh.","Cong lưỡi → sh."], s:["Flat tongue → s.","Lưỡi thẳng → s."],
-  z:["Flat tongue → z.","Lưỡi thẳng → z."], c:["Flat tongue + air → c.","Lưỡi thẳng, bật hơi → c."]
-};
-const TONE_SHAPE = ["","➡️ tone 1: high and flat","↗️ tone 2: goes up","↘️↗️ tone 3: down, then up","⬇️ tone 4: falls down"];
-const TONE_VI = ["","Thanh 1: ngang, cao","Thanh 2: đi lên","Thanh 3: xuống rồi lên","Thanh 4: rơi mạnh xuống"];
-const REV = {}; Object.entries({a:"āáǎà",e:"ēéěè",i:"īíǐì",o:"ōóǒò",u:"ūúǔù"}).forEach(([b,s])=>[...s].forEach((c,i)=>REV[c]=[b,i+1]));
-const syl = s => s.toLowerCase().split(/\s+/).map(t=>{let b="",tone=0;for(const c of t){if(REV[c]){b+=REV[c][0];tone=REV[c][1]}else b+=c}return{b,tone}});
-const INITS=["zh","ch","sh","b","p","m","f","d","t","n","l","g","k","h","j","q","x","z","c","s","r","y","w"];
-const ini = b => INITS.find(i=>b.startsWith(i))||"";
-function why(right, picked){
-  const R=syl(right), P=syl(picked), out=[];
-  R.forEach((r,k)=>{ const p=P[k]; if(!p) return;
-    if (ini(r.b)!==ini(p.b) && TIPS[ini(r.b)]) out.push(TIPS[ini(r.b)]);
-    else if (r.b!==p.b) out.push([`Listen to the end of the sound: ${r.b}.`,`Nghe kỹ phần vần: ${r.b}.`]);
-    if (r.tone && p.tone && r.tone!==p.tone) out.push([TONE_SHAPE[r.tone], TONE_VI[r.tone]]);
-  });
-  return out.slice(0,2);
-}
-const colorIni = py => py.replace(/(^|\s)(zh|ch|sh|[bpmfdtnlgkhjqxzcsrw])/gi,'$1<span class="ini">$2</span>');
-
-// ---------- state ----------
-const KEY="stormy-panda6";
-let LS; try{LS=window.localStorage;LS.getItem(KEY)}catch(e){LS={getItem:()=>null,setItem:()=>{}}}
-const S=Object.assign({stars:0,miss:{}},JSON.parse(LS.getItem(KEY)||"{}"));
-const save=()=>{LS.setItem(KEY,JSON.stringify(S));document.getElementById("stars").textContent="⭐ "+S.stars;};
-let cur=null;
-const audio=new Audio();
-let playingEl=null;
-function play(id,slow,el){
-  audio.src=A(id); audio.playbackRate=slow?0.7:1; audio.play().catch(()=>{});
-  if(playingEl) playingEl.classList.remove("playing");
-  playingEl=el||null; if(el){el.classList.add("playing");}
-}
-audio.onended=()=>{ if(playingEl){playingEl.classList.remove("playing");playingEl=null;} };
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function playP(id){return new Promise(r=>{audio.src=A(id);audio.playbackRate=1;audio.onended=()=>{if(playingEl){playingEl.classList.remove("playing");playingEl=null;}r()};audio.play().catch(r)});}
-const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const D={"who": {"P": ["Peter", "🐯"], "S": ["Stormy", "🐱"], "L": ["Lila", "😺"], "I": ["Pip", "🐭"], "T": ["Teacher", "👩‍🏫"]}, "story": [{"id": "sc1", "title": "Ding-dong! 🔔", "scene": "🎄🏠❄️", "note": "It's Christmas — and it's Peter's birthday!", "lines": [{"id": "s1", "who": "S", "t": [["你好", "nǐhǎo"], ["，", ""], ["Peter", ""], ["！", ""], ["生日快乐", "shēngrì"], ["kuàilè", ""], ["！", ""]], "en": "Hello, Peter! Happy birthday!"}, {"id": "s2", "who": "P", "t": [["你好", "nǐhǎo"], ["，", ""], ["Stormy", ""], ["！", ""]], "en": "Hello, Stormy!"}, {"id": "s3", "who": "L", "t": [["你好", "nǐhǎo"], ["！", ""], ["我", "wǒ"], ["叫", "jiào"], ["Lila", ""], ["。", ""]], "en": "Hello! My name is Lila."}, {"id": "s4", "who": "I", "t": [["我", "wǒ"], ["叫", "jiào"], ["Pip", ""], ["！", ""], ["我", "wǒ"], ["五", "wǔ"], ["岁", "suì"], ["！", ""]], "en": "I'm Pip! I'm five!"}]}, {"id": "sc2", "title": "Presents! 🎁", "scene": "🎁🎁🎁", "note": "Everyone brings something yummy.", "lines": [{"id": "s5", "who": "S", "t": [["我", "wǒ"], ["有", "yǒu"], ["冰淇淋", "bīngqílín"], ["！", ""]], "en": "I have ice-cream!"}, {"id": "s6", "who": "L", "t": [["我", "wǒ"], ["有", "yǒu"], ["苹果", "píngguǒ"], ["。", ""]], "en": "I have apples."}, {"id": "s7", "who": "I", "t": [["我", "wǒ"], ["有", "yǒu"], ["可乐", "kělè"], ["！", ""]], "en": "I have coke!"}, {"id": "s8", "who": "P", "t": [["我", "wǒ"], ["有", "yǒu"], ["蛋糕", "dàngāo"], ["！", ""]], "en": "I have a cake!"}]}, {"id": "sc3", "title": "What do you like? ❤️", "scene": "🍽️🎉", "note": "Party time!", "lines": [{"id": "s9", "who": "P", "t": [["Stormy", ""], ["，", ""], ["你", "nǐ"], ["喜欢", "xǐhuān"], ["什么", "shénme"], ["？", ""]], "en": "Stormy, what do you like?"}, {"id": "s10", "who": "S", "t": [["我", "wǒ"], ["喜欢", "xǐhuān"], ["冰淇淋", "bīngqílín"], ["！", ""]], "en": "I like ice-cream!"}, {"id": "s11", "who": "L", "t": [["我", "wǒ"], ["喜欢", "xǐhuān"], ["苹果", "píngguǒ"], ["。", ""]], "en": "I like apples."}, {"id": "s12", "who": "I", "t": [["我", "wǒ"], ["喜欢", "xǐhuān"], ["可乐", "kělè"], ["，", ""], ["我", "wǒ"], ["喜欢", "xǐhuān"], ["冰淇淋", "bīngqílín"], ["，", ""], ["我", "wǒ"], ["喜欢", "xǐhuān"], ["蛋糕", "dàngāo"], ["，", ""], ["我", "wǒ"], ["喜欢", "xǐhuān"], ["…", ""]], "en": "I like coke, I like ice-cream, I like cake, I like…"}, {"id": "s13", "who": "L", "t": [["Pip", ""], ["！", ""]], "en": "Pip!!"}]}, {"id": "sc4", "title": "Where is the cake? 😱", "scene": "🍽️❓", "note": "Peter turns around… the cake is GONE!", "lines": [{"id": "s14", "who": "P", "t": [["蛋糕", "dàngāo"], ["？", ""], ["蛋糕", "dàngāo"], ["？", ""]], "en": "Cake? Cake??"}, {"id": "s15", "who": "L", "t": [["Pip", ""], ["，", ""], ["你", "nǐ"], ["有", "yǒu"], ["蛋糕", "dàngāo"], ["吗", "ma"], ["？", ""]], "en": "Pip, do you have the cake?"}, {"id": "s16", "who": "I", "t": [["没有", "méiyǒu"], ["！", ""], ["我", "wǒ"], ["没有", "méiyǒu"], ["蛋糕", "dàngāo"], ["！", ""]], "en": "No! I don't have the cake!"}, {"id": "s17", "who": "S", "t": [["哈哈哈", "hāhāhā"], ["！", ""]], "en": "Ha ha ha! (Pip has cake all over his face 🎂😹)"}]}, {"id": "sc5", "title": "Family time 👨‍👩‍👦‍👦", "scene": "🛋️📸", "note": "Stormy looks at the family photo.", "lines": [{"id": "s18", "who": "S", "t": [["Peter", ""], ["，", ""], ["你", "nǐ"], ["家", "jiā"], ["有", "yǒu"], ["几", "jǐ"], ["口", "kǒu"], ["人", "rén"], ["？", ""]], "en": "Peter, how many people are in your family?"}, {"id": "s19", "who": "P", "t": [["我", "wǒ"], ["家", "jiā"], ["有", "yǒu"], ["四", "sì"], ["口", "kǒu"], ["人", "rén"], ["：", ""], ["爸爸", "bàba"], ["、", ""], ["妈妈", "māma"], ["、", ""], ["哥哥", "gēge"], ["和", "hé"], ["我", "wǒ"], ["。", ""]], "en": "Four: dad, mum, my big brother and me."}, {"id": "s20", "who": "S", "t": [["你", "nǐ"], ["有", "yǒu"], ["弟弟", "dìdi"], ["吗", "ma"], ["？", ""]], "en": "Do you have a little brother?"}, {"id": "s21", "who": "P", "t": [["我", "wǒ"], ["没有", "méiyǒu"], ["弟弟", "dìdi"], ["。", ""]], "en": "I don't have a little brother."}, {"id": "s22", "who": "I", "t": [["我", "wǒ"], ["！", ""], ["我", "wǒ"], ["！", ""], ["我", "wǒ"], ["！", ""]], "en": "Me! Me! Me! (Pip wants to be his little brother)"}, {"id": "s23", "who": "L", "t": [["哈哈哈", "hāhāhā"], ["！", ""], ["生日快乐", "shēngrì"], ["kuàilè", ""], ["！", ""]], "en": "Ha ha ha! Happy birthday!"}]}], "quiz": [{"id": "c1", "q": "Who brought the ice-cream?", "vi": "Ai mang kem tới?", "o": ["Stormy", "Lila", "Pip", "Peter"]}, {"id": "c2", "q": "What did Lila bring?", "vi": "Lila mang gì tới?", "o": ["píngguǒ", "kělè", "bīngqílín", "dàngāo"]}, {"id": "c3", "q": "What did Pip bring?", "vi": "Pip mang gì tới?", "o": ["kělè", "píngguǒ", "dàngāo", "bīngqílín"]}, {"id": "c4", "q": "How old is Pip?", "vi": "Pip mấy tuổi?", "o": ["wǔ suì", "sì suì", "sān suì", "bā suì"]}, {"id": "c5", "q": "Listen. Who is talking?", "vi": "Nghe. Ai đang nói?", "a": "s12", "o": ["Pip", "Stormy", "Lila", "Peter"]}, {"id": "c6", "q": "Pip says “wǒ méiyǒu dàngāo”. Is it true?", "vi": "Pip nói “em không có bánh”. Có đúng không?", "o": ["No! He ate it 😹", "Yes, it is true"]}, {"id": "c7", "q": "How many people are in Peter’s family?", "vi": "Nhà Peter có mấy người?", "o": ["sì kǒu rén", "sān kǒu rén", "wǔ kǒu rén", "liù kǒu rén"]}, {"id": "c8", "q": "Listen. What does Peter say?", "vi": "Nghe. Peter nói gì?", "a": "s21", "o": ["I don't have a little brother.", "I have a little brother.", "I don't have a big brother.", "I like my little brother."]}, {"id": "c9", "q": "Who likes apples?", "vi": "Ai thích táo?", "o": ["Lila", "Stormy", "Pip", "Peter"]}, {"id": "c10", "q": "Who is in Peter’s family?", "vi": "Nhà Peter gồm những ai?", "o": ["bàba, māma, gēge, Peter", "bàba, māma, dìdi, Peter", "bàba, māma, jiějie, Peter", "māma, gēge, mèimei, Peter"]}], "fill": [{"id": "f1", "ctx": [["Stormy:", ""], ["你", "nǐ"], ["有", "yǒu"], ["哥哥", "gēge"], ["吗", "ma"], ["？", ""]], "who": "P", "line": [["我", "wǒ"], ["___", ""], ["哥哥", "gēge"], ["。", ""]], "o": [["有", "yǒu"], ["没有", "méiyǒu"], ["喜欢", "xǐhuān"]], "en": "Peter really has a big brother.", "vi": "Peter có anh trai thật."}, {"id": "f2", "ctx": [["Stormy:", ""], ["你", "nǐ"], ["有", "yǒu"], ["弟弟", "dìdi"], ["吗", "ma"], ["？", ""]], "who": "P", "line": [["我", "wǒ"], ["___", ""], ["弟弟", "dìdi"], ["。", ""]], "o": [["没有", "méiyǒu"], ["有", "yǒu"], ["叫", "jiào"]], "en": "Peter has no little brother.", "vi": "Peter không có em trai."}, {"id": "f3", "ctx": "Stormy wants to know the number of people.", "who": "S", "line": [["你", "nǐ"], ["家", "jiā"], ["有", "yǒu"], ["___", ""], ["口", "kǒu"], ["人", "rén"], ["？", ""]], "o": [["几", "jǐ"], ["什么", "shénme"], ["吗", "ma"]], "en": "How many…?", "vi": "Hỏi “mấy”."}, {"id": "f4", "ctx": "Peter asks Stormy about food.", "who": "P", "line": [["你", "nǐ"], ["喜欢", "xǐhuān"], ["___", ""], ["？", ""]], "o": [["什么", "shénme"], ["几", "jǐ"], ["吗", "ma"]], "en": "What do you like?", "vi": "Hỏi “cái gì”."}, {"id": "f5", "ctx": [["Lila:", ""], ["喜欢", "xǐhuān"], ["！", ""], ["(Lila", ""], ["answers:", ""], ["yes,", ""], ["I", ""], ["like", ""], ["them!)", ""]], "who": "P", "line": [["Lila", ""], ["，", ""], ["你", "nǐ"], ["___", ""], ["苹果", "píngguǒ"], ["吗", "ma"], ["？", ""]], "o": [["喜欢", "xǐhuān"], ["叫", "jiào"], ["几", "jǐ"]], "en": "Lila answered “I like!”", "vi": "Lila trả lời “thích”."}, {"id": "f6", "ctx": "Peter talks about his real family.", "who": "P", "line": [["我", "wǒ"], ["家", "jiā"], ["有", "yǒu"], ["四", "sì"], ["口", "kǒu"], ["人", "rén"], ["：", ""], ["爸爸", "bàba"], ["、", ""], ["妈妈", "māma"], ["、", ""], ["___", ""], ["和", "hé"], ["我", "wǒ"], ["。", ""]], "o": [["哥哥", "gēge"], ["弟弟", "dìdi"], ["姐姐", "jiějie"], ["妹妹", "mèimei"]], "en": "Peter has a BIG brother.", "vi": "Peter có anh trai."}, {"id": "f7", "ctx": [["Teacher:", ""], ["你", "nǐ"], ["叫", "jiào"], ["什么", "shénme"], ["？", ""]], "who": "I", "line": [["我", "wǒ"], ["___", ""], ["Pip", ""], ["。", ""]], "o": [["叫", "jiào"], ["有", "yǒu"], ["喜欢", "xǐhuān"]], "en": "My name is Pip.", "vi": "Em tên là Pip."}, {"id": "f8", "ctx": [["Teacher:", ""], ["你", "nǐ"], ["几", "jǐ"], ["岁", "suì"], ["？", ""]], "who": "I", "line": [["我", "wǒ"], ["五", "wǔ"], ["___", ""], ["。", ""]], "o": [["岁", "suì"], ["口", "kǒu"], ["人", "rén"]], "en": "I'm five years old.", "vi": "Em 5 tuổi."}, {"id": "f9", "ctx": [["Lila", ""], ["wants", ""], ["a", ""], ["yes", "no"], ["answer.", ""]], "who": "L", "line": [["Pip", ""], ["，", ""], ["你", "nǐ"], ["有", "yǒu"], ["可乐", "kělè"], ["___", ""], ["？", ""]], "o": [["吗", "ma"], ["什么", "shénme"], ["几", "jǐ"]], "en": "Do you have coke?", "vi": "Câu hỏi có/không → 吗."}, {"id": "f10", "ctx": "Remember the story: what did Stormy bring?", "who": "S", "line": [["我", "wǒ"], ["有", "yǒu"], ["___", ""], ["！", ""]], "o": [["冰淇淋", "bīngqílín"], ["苹果", "píngguǒ"], ["可乐", "kělè"], ["蛋糕", "dàngāo"]], "en": "I have ice-cream!", "vi": "Stormy mang kem."}, {"id": "f11", "ctx": [["Stormy:", ""], ["你", "nǐ"], ["有", "yǒu"], ["妹妹", "mèimei"], ["吗", "ma"], ["？", ""], ["(answer", ""], ["for", ""], ["Peter’s", ""], ["REAL", ""], ["family)", ""]], "who": "P", "line": [["我", "wǒ"], ["___", ""], ["妹妹", "mèimei"], ["。", ""]], "o": [["没有", "méiyǒu"], ["有", "yǒu"], ["喜欢", "xǐhuān"]], "en": "Peter has no little sister.", "vi": "Peter không có em gái."}, {"id": "f12", "ctx": "Pip is greedy and loves ice-cream!", "who": "I", "line": [["我", "wǒ"], ["___", ""], ["冰淇淋", "bīngqílín"], ["！", ""]], "o": [["喜欢", "xǐhuān"], ["叫", "jiào"], ["几", "jǐ"]], "en": "I like ice-cream!", "vi": "Em thích kem!"}], "build": [{"id": "b1", "en": "I like cake.", "vi": "Tớ thích bánh ngọt.", "t": [["我", "wǒ"], ["喜欢", "xǐhuān"], ["蛋糕", "dàngāo"]], "x": ["有", "yǒu"]}, {"id": "b2", "en": "I don't have a little brother.", "vi": "Tớ không có em trai.", "t": [["我", "wǒ"], ["没有", "méiyǒu"], ["弟弟", "dìdi"]], "x": ["哥哥", "gēge"]}, {"id": "b3", "en": "Do you have a big sister?", "vi": "Bạn có chị gái không?", "t": [["你", "nǐ"], ["有", "yǒu"], ["姐姐", "jiějie"], ["吗", "ma"]], "x": ["什么", "shénme"]}, {"id": "b4", "en": "There are four people in my family.", "vi": "Nhà tớ có 4 người.", "t": [["我", "wǒ"], ["家", "jiā"], ["有", "yǒu"], ["四", "sì"], ["口", "kǒu"], ["人", "rén"]], "x": ["几", "jǐ"]}, {"id": "b5", "en": "What do you like?", "vi": "Bạn thích gì?", "t": [["你", "nǐ"], ["喜欢", "xǐhuān"], ["什么", "shénme"]], "x": ["吗", "ma"]}, {"id": "b6", "en": "How many people are in your family?", "vi": "Nhà bạn có mấy người?", "t": [["你", "nǐ"], ["家", "jiā"], ["有", "yǒu"], ["几", "jǐ"], ["口", "kǒu"], ["人", "rén"]], "x": ["四", "sì"]}, {"id": "b7", "en": "I have a big brother.", "vi": "Tớ có anh trai.", "t": [["我", "wǒ"], ["有", "yǒu"], ["哥哥", "gēge"]], "x": ["没有", "méiyǒu"]}, {"id": "b8", "en": "Pip doesn't have the cake!", "vi": "Pip không có bánh!", "t": [["Pip", ""], ["没有", "méiyǒu"], ["蛋糕", "dàngāo"]], "x": ["喜欢", "xǐhuān"]}], "role": ["sc1", "sc3", "sc5"], "me": [{"id": "m1", "q": [["你", "nǐ"], ["叫", "jiào"], ["什么", "shénme"], ["？", ""]], "a": [["我", "wǒ"], ["叫", "jiào"], ["Peter", ""], ["。", ""]], "en": "What is your name?", "hz": "我叫Peter。"}, {"id": "m2", "q": [["你", "nǐ"], ["家", "jiā"], ["有", "yǒu"], ["几", "jǐ"], ["口", "kǒu"], ["人", "rén"], ["？", ""]], "a": [["我", "wǒ"], ["家", "jiā"], ["有", "yǒu"], ["四", "sì"], ["口", "kǒu"], ["人", "rén"], ["。", ""]], "en": "How many people are in your family?", "hz": "我家有四口人。"}, {"id": "m3", "q": [["你", "nǐ"], ["有", "yǒu"], ["哥哥", "gēge"], ["吗", "ma"], ["？", ""]], "a": [["我", "wǒ"], ["有", "yǒu"], ["哥哥", "gēge"], ["。", ""]], "en": "Do you have a big brother?", "hz": "我有哥哥。"}, {"id": "m4", "q": [["你", "nǐ"], ["有", "yǒu"], ["妹妹", "mèimei"], ["吗", "ma"], ["？", ""]], "a": [["我", "wǒ"], ["没有", "méiyǒu"], ["妹妹", "mèimei"], ["。", ""]], "en": "Do you have a little sister?", "hz": "我没有妹妹。"}, {"id": "m5", "q": [["你", "nǐ"], ["有", "yǒu"], ["弟弟", "dìdi"], ["吗", "ma"], ["？", ""]], "a": [["我", "wǒ"], ["没有", "méiyǒu"], ["弟弟", "dìdi"], ["。", ""]], "en": "Do you have a little brother?", "hz": "我没有弟弟。"}, {"id": "m6", "q": [["你", "nǐ"], ["喜欢", "xǐhuān"], ["什么", "shénme"], ["？", ""]], "a": [["我", "wǒ"], ["喜欢", "xǐhuān"], ["冰淇淋", "bīngqílín"], ["。", ""]], "en": "What do you like?", "any": "我喜欢", "hz": "我喜欢冰淇淋。"}]};
+const KNOWN=new Set([..."我叫人口大小日月木草山水心子马女十"]);
+const A=id=>`audio/party6/${id}.mp3`;
+const KEY="stormy-party6";
+let LS;try{LS=window.localStorage;LS.getItem(KEY)}catch(e){LS={getItem:()=>null,setItem:()=>{}}}
+const S=Object.assign({stars:0,miss:{},hz:false,en:false},JSON.parse(LS.getItem(KEY)||"{}"));
+const save=()=>{LS.setItem(KEY,JSON.stringify(S));document.getElementById("stars").textContent="⭐ "+S.stars;document.getElementById("hzb").style.background=S.hz?"#e5c84a":"";};
 const view=h=>document.getElementById("view").innerHTML=h;
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const audio=new Audio();
+function play(id){return new Promise(r=>{audio.onended=r;audio.onerror=r;audio.src=A(id);audio.play().catch(r);});}
+function toggleHz(){S.hz=!S.hz;save();render();}
 
-function tabs(){
-  const n=Object.keys(S.miss).length;
-  const t=[`<button class="tab ${cur&&cur.set==="cards"?"on":""}" onclick="cards()"><b>🃏 Word Cards</b><small>Tap, listen, say</small></button>`]
-   .concat(Object.entries(SETS).map(([k,s])=>`<button class="tab ${cur&&cur.set===k?"on":""}" onclick="start('${k}')"><b>${s.icon} ${s.name}</b><small>${s.sub}</small></button>`));
-  t.push(`<button class="tab ${cur&&cur.set==="fix"?"on":""}" onclick="start('fix')"><b>🔁 Fix my mistakes</b><small>${n?n+" to practise":"No mistakes yet!"}</small></button>`);
-  document.getElementById("tabs").innerHTML=t.join("");
+// one word -> html
+function W([hz,py]){
+  if(!py) return `<span class="w">${hz}</span>`;
+  const known=[...hz].every(c=>KNOWN.has(c));
+  if(known||S.hz) return `<ruby class="w ${known?"kh":""}" style="${known?"":"font-size:28px"}">${hz}<rt>${py}</rt></ruby>`;
+  return `<span class="w">${py}</span>`;
 }
-function cards(){
-  cur={set:"cards"}; tabs();
-  view(`<div class="card"><p class="q">🃏 Tap a card. Listen. Say it 3 times!</p><p class="vi">Chạm thẻ, nghe, nói theo 3 lần.</p>
-  <div class="sounds">${SOUNDS.map(s=>`<button class="opt" onclick="play('${s.id}',0,this)"><div class="pic">${s.pic}</div><div class="py" style="font-size:24px">${s.l}</div><div class="sub"><b>${s.ex}</b><br>${s.tip}<br><i>${s.vi}</i></div></button>`).join("")}</div>
-  <p class="hint">Tricky: <b>bīngqílín</b> = b + <b>q</b> (not ch!) · <b>kělè</b> tone 3 + tone 4</p></div>`);
+const T=toks=>toks.map(W).join("");
+
+let cur={tab:"home"};
+const TABS=[["story","📖 Story","Day 1"],["quiz","🕵️ Story Quiz","Day 2"],["fill","✏️ Fill the Gap","Day 3"],["build","🧩 Build it","Day 4"],["role","🎭 Role-play","Day 4"],["me","🙋 About Me","Day 5"],["fix","🔁 Fix","mistakes"]];
+function tabs(){document.getElementById("tabs").innerHTML=TABS.map(([k,n,s])=>`<button class="tab ${cur.tab===k?"on":""}" onclick="go('${k}')"><b>${n}</b><small>${k==="fix"?Object.keys(S.miss).length+" to fix":s}</small></button>`).join("");}
+function go(k){audio.pause();cur={tab:k};tabs();({story,quiz:()=>mc("quiz"),fill:()=>mc("fill"),build,role,me,fix,home})[k]();}
+function render(){const c=cur;tabs();if(c.tab==="story")story(c.sc);else if(c.list)ask();else go(c.tab);}
+
+function home(){view(`<div class="card"><div class="scene">🎄🎂🐯🐱😺🐭</div>
+<p class="q">It's Christmas and it's Peter's birthday! Stormy, Lila and Pip come to the party…</p>
+<p class="vi">Hôm nay là Noel và cũng là sinh nhật Peter! Stormy, Lila và Pip tới dự tiệc…</p>
+<p>Start with <b>📖 Story</b>. Then do one tab a day.</p>
+<div class="row"><button class="btn" onclick="go('story')">📖 Read the story</button></div></div>`);}
+
+// ---------- STORY ----------
+function story(i=0){
+  cur={tab:"story",sc:i};tabs();
+  const sc=D.story[i];
+  view(`<div class="card ${S.en?"show-en":""}" id="st"><div class="row" style="justify-content:space-between"><span class="tag">Scene ${i+1} / ${D.story.length}</span>
+   <label style="font-size:15px"><input type="checkbox" ${S.en?"checked":""} onchange="S.en=this.checked;save();document.getElementById('st').classList.toggle('show-en')"> English</label></div>
+   <div class="scene">${sc.scene}</div><p class="q" style="text-align:center">${sc.title}</p><p style="text-align:center">${sc.note}</p>
+   ${sc.lines.map(l=>`<div class="line ${l.who}" id="L${l.id}" onclick="say1('${l.id}')"><div class="who">${D.who[l.who][1]}<small>${D.who[l.who][0]}</small></div><div><div class="tx">${T(l.t)}</div><div class="en">${l.en}</div></div></div>`).join("")}
+   <div class="row" style="justify-content:center;margin-top:12px">
+   ${i>0?`<button class="btn alt" onclick="story(${i-1})">⬅</button>`:""}
+   <button class="btn" onclick="playScene()">▶️ Play scene</button>
+   ${i<D.story.length-1?`<button class="btn alt" onclick="story(${i+1})">Next ➡</button>`:`<button class="btn alt" onclick="go('quiz')">🕵️ Quiz</button>`}</div>
+   <p class="vi" style="text-align:center">Tap a line to hear it, then say it! · Chạm từng câu để nghe rồi nói theo.</p></div>`);
 }
-function start(k){
-  let list;
-  if(k==="fix"){
-    list=Object.keys(S.miss).map(key=>{const[s,id]=key.split("/");const it=(SETS[s]||{items:[]}).items.find(x=>x.id===id);return it&&Object.assign({_set:s},it)}).filter(Boolean);
-    if(!list.length){cur={set:"fix"};tabs();view(`<div class="card done"><div class="big">😺🎉</div><p class="q">No mistakes to fix. Super!</p><p class="vi">Không còn câu sai nào. Giỏi lắm!</p></div>`);return;}
-    list=shuffle(list);
-  } else { const s=SETS[k]; list=s.items.map(x=>Object.assign({_set:k},x)); if(s.pick) list=shuffle(list).slice(0,s.pick); }
-  cur={set:k,list,i:0,right:0}; tabs(); ask();
+async function say1(id){document.querySelectorAll(".line").forEach(e=>e.classList.remove("playing"));const e=document.getElementById("L"+id);e&&e.classList.add("playing");await play(id);e&&e.classList.remove("playing");}
+async function playScene(){const i=cur.sc;for(const l of D.story[i].lines){if(cur.sc!==i||cur.tab!=="story")return;await say1(l.id);await wait(500);}}
+
+// ---------- MULTIPLE CHOICE (quiz + fill) ----------
+function mc(kind,list){
+  const src=kind==="quiz"?D.quiz:D.fill;
+  cur={tab:cur.tab==="fix"?"fix":kind,kind,list:list||shuffle(src.map(x=>Object.assign({_k:kind},x))),i:0,right:0};tabs();ask();
 }
 function ask(){
-  const it=cur.list[cur.i], n=cur.list.length, s=SETS[cur.set]; const sid=it.sid||it.id;
-  cur.sel=null; cur.done=false; cur.tries=0;
-  cur.order=shuffle(it.opts.map((o,k)=>k));
-  let top=`<div class="prog"><i style="width:${cur.i/n*100}%"></i></div><div class="row" style="justify-content:space-between"><span class="tag">${cur.i+1} / ${n}</span><span>✅ ${cur.right}</span></div>`;
-  if(s&&s.video&&cur.i===0) top+=`<div class="video" style="margin-top:12px"><iframe src="https://www.youtube-nocookie.com/embed/${s.video}" allowfullscreen title="你家有几口人"></iframe></div><p>Watch the video first! <i>Xem video trước nhé.</i></p>`;
-  let q, prompt;
-  if(it.ask){ q=it.ask; prompt=`<span style="font-size:70px">${it.pic}</span>`; }
-  else if(it.kind==="mean"){ q=it._set==="qa"?"💬 Teacher asks… Tap to hear the answers, then choose.":it._set==="like"?"🎧 Listen. What does it mean?":"What does it mean? Tap to hear, then choose."; prompt=`<span class="hz">${it.hz}</span><button class="play" onclick="play('${sid}')">🔊</button>`; }
-  else if(it.kind==="mine"){ q="Teacher asks… Answer about YOU!"; prompt=`<span class="hz" style="font-size:32px">${it.hz}</span><button class="play" onclick="play('${sid}')">🔊</button>`; }
-  else if(it.tone){ q="🎵 Listen. Which tone is it?"; prompt=`<button class="play" onclick="play('${sid}')">🔊</button><button class="play slow" onclick="play('${sid}',1)">🐢</button>`; }
-  else { q="🎧 Listen. Which one is it?"; prompt=`<span style="font-size:60px">${it.pic}</span><button class="play" onclick="play('${sid}')">🔊</button><button class="play slow" onclick="play('${sid}',1)">🐢</button>`; }
-  const opt=(k)=>{const o=it.opts[k];
-    const pic = it.kind==="mean"||it.kind==="mine"||it._set==="fam"||it._set==="food" ? `<div class="pic">${o[2]||""}</div>` : it.tone ? `<div class="pic">${["","➡️","↗️","↘️↗️","⬇️"][syl(o[1])[0].tone]}</div>` : "";
-    const sub = it.tone ? `<div class="sub">${o[2]||""}</div>` : "";
-    const main = it.kind==="mean" ? o[1] : colorIni(o[1]);
-    return `<button class="opt" id="o${k}" onclick="tap(${k})">${pic}<div class="py">${main}</div>${sub}</button>`;};
-  view(`<div class="card">${top}<p class="q">${q}</p><div class="prompt">${prompt}</div>
-    <div class="opts">${cur.order.map(opt).join("")}</div>
-    <p class="hint">👆 Tap each card to hear it · <i>Chạm từng thẻ để nghe</i></p>
-    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="go" onclick="check()" disabled>Check ✔</button></div><div id="fb"></div></div>`);
-  setTimeout(()=>play(sid),350);
+  const it=cur.list[cur.i],n=cur.list.length;cur.sel=null;cur.done=false;cur.tries=0;
+  if(it._k==="build") return askBuild();
+  if(it._k==="me") return askMe();
+  cur.order=shuffle(it.o.map((_,k)=>k));
+  const top=`<div class="prog"><i style="width:${cur.i/n*100}%"></i></div><div class="row" style="justify-content:space-between"><span class="tag">${cur.i+1} / ${n}</span><span>✅ ${cur.right}</span></div>`;
+  let body;
+  if(it._k==="quiz"){
+    body=`<p class="q">${it.q}</p><span class="vi">${it.vi}</span>${it.a?`<div class="row" style="justify-content:center;margin-top:10px"><button class="play" onclick="play('${it.a}')">🔊</button></div>`:""}`;
+  } else {
+    const ctx=Array.isArray(it.ctx)?`<div class="tx" style="font-size:20px">${T(it.ctx)}</div>`:`<p class="vi">${it.ctx}</p>`;
+    body=`<p class="q">✏️ Choose the missing word</p>${ctx}
+     <div class="line ${it.who}" style="cursor:default"><div class="who">${D.who[it.who][1]}<small>${D.who[it.who][0]}</small></div><div class="tx" id="gl">${it.line.map(w=>w[0]==="___"?`<span class="gap" id="gap">?</span>`:W(w)).join("")}</div></div>`;
+  }
+  const lab=o=>Array.isArray(o)?W(o):o;
+  view(`<div class="card">${top}${body}<div class="opts">${cur.order.map(k=>`<button class="opt" id="o${k}" onclick="pick(${k})">${lab(it.o[k])}</button>`).join("")}</div>
+   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="go" onclick="check()" disabled>Check ✔</button></div><div id="fb"></div></div>`);
+  if(it.a) setTimeout(()=>play(it.a),300);
 }
-function tap(k){
-  const it=cur.list[cur.i];
-  play(it.opts[k][0],0,document.getElementById("o"+k));
-  if(cur.done) return;
-  document.querySelectorAll(".opt").forEach(e=>e.classList.remove("sel"));
-  document.getElementById("o"+k).classList.add("sel");
-  cur.sel=k; document.getElementById("go").disabled=false;
-}
+function pick(k){if(cur.done)return;const it=cur.list[cur.i];document.querySelectorAll(".opt").forEach(e=>e.classList.remove("sel"));document.getElementById("o"+k).classList.add("sel");cur.sel=k;document.getElementById("go").disabled=false;
+  if(it._k==="fill"){document.getElementById("gap").innerHTML=W(it.o[k]);document.getElementById("gap").style.color="#2a6fb0";}}
+function mark(it,ok){const key=it._k+"/"+it.id;if(ok&&cur.tries===1){cur.right++;S.stars++;delete S.miss[key];}if(!ok)S.miss[key]=1;save();}
 async function check(){
   if(cur.done) return next();
-  const it=cur.list[cur.i], k=cur.sel; if(k==null) return; const sid=it.sid||it.id;
-  const key=it._set+"/"+it.id;
-  if(it.kind==="mine"){ // any answer is fine: it's about Peter's own family
-    cur.done=true; cur.right++; S.stars++; save();
-    document.getElementById("o"+k).classList.add("right");
-    return sayIt(it.opts[k][0], it.opts[k][1], "", it.opts[k][2], true);
-  }
-  const ok = k===0;
-  cur.tries++;
-  document.getElementById("o"+k).classList.add(ok?"right":"wrong");
-  if(ok){
-    cur.done=true; if(cur.tries===1){cur.right++; S.stars++; delete S.miss[key];} save();
-    const word = it.say||(it.kind==="mean"&&it._set!=="like" ? it.py : it.opts[0][1]);
-    sayIt(it._set==="qa"||it.ask?it.opts[0][0]:sid, word, it.sayhz||(it.ask?"":it.hz), it.pic||it.opts[0][2]||"", false, it.en&&`${it.en} · ${it.vi}`);
-  } else {
-    S.miss[key]=1; save();
-    const tips = it.kind==="mean" ? [["Not this one. Listen to the Chinese again!","Chưa đúng. Nghe lại tiếng Trung nhé!"]] : why(it.opts[0][1], it.opts[k][1]);
-    document.getElementById("fb").innerHTML=`<div class="fb bad"><b>❌ Oops! Listen: “${it.kind==="mean"?it.opts[k][1]:it.opts[k][1]}” is different.</b>${tips.map(t=>`<div>• ${t[0]}<span class="vi">${t[1]}</span></div>`).join("")}<div style="margin-top:6px">Try again! <i>Thử lại nhé!</i></div></div>`;
-    document.getElementById("go").disabled=true;
-    await playP(it.opts[k][0]); await wait(400); play(it.ask?it.opts[0][0]:sid);
-  }
-}
-async function sayIt(id, word, hz, pic, mine, mean){
+  const it=cur.list[cur.i],k=cur.sel;if(k==null)return;cur.tries++;
+  const ok=k===0;document.getElementById("o"+k).classList.add(ok?"right":"wrong");mark(it,ok);
   const fb=document.getElementById("fb");
-  fb.innerHTML=`<div class="fb ok"><b>✅ ${mine?"Great answer!":"Correct! ⭐ +1"}</b> ${cur.tries>1?"<span class='vi'>(Lần sau chọn đúng ngay nhé!)</span>":""}
-   <div class="say"><div class="big">${pic||"😺"}</div><div class="word">${colorIni(word)}</div><div style="font-size:28px">${hz}</div>${mean?`<div class="vi">${mean}</div>`:""}
-   <p><b>🎤 Say it with Stormy — 3 times!</b><span class="vi">Nói theo Stormy 3 lần, thật to!</span></p>
-   <div class="dots" id="dots">⚪⚪⚪</div>
-   <div class="row" style="justify-content:center"><button class="btn alt" onclick="echo('${id}')">🔁 Again</button></div></div></div>`;
-  document.getElementById("go").textContent = cur.i+1<cur.list.length ? "Next ➜" : "Finish 🏁";
-  document.getElementById("go").disabled=false;
-  echo(id);
-}
-async function echo(id){
-  const d=document.getElementById("dots");
-  for(let r=0;r<3;r++){ if(!document.getElementById("dots")) return;
-    d.textContent="🟢".repeat(r)+"🔊"+"⚪".repeat(2-r); await playP(id);
-    d.textContent="🟢".repeat(r)+"🎤"+"⚪".repeat(2-r); await wait(1900);
+  if(!ok){
+    const hint=it._k==="fill"?`${it.en} <span class="vi">${it.vi}</span>`:`Think about the story again! <span class="vi">Nhớ lại truyện nhé! (Mở 📖 Story nếu cần)</span>`;
+    fb.innerHTML=`<div class="fb bad"><b>❌ Not quite.</b> ${hint}<div>Try again! <i>Thử lại nhé!</i></div></div>`;
+    document.getElementById("go").disabled=true;cur.sel=null;return;
   }
-  d.textContent="🟢🟢🟢";
+  cur.done=true;
+  if(it._k==="fill"){
+    document.getElementById("gap").style.color="#2fb36a";
+    fb.innerHTML=`<div class="fb ok"><b>✅ Yes! ${cur.tries===1?"⭐ +1":""}</b> ${it.en}<span class="vi">${it.vi}</span><div class="micbox"><b>🎤 Read the whole sentence aloud!</b><span class="vi">Đọc to cả câu nhé.</span><div class="row" style="justify-content:center;margin-top:8px"><button class="play" onclick="play('${it.id}')">🔊</button>${micBtn(it.id)}</div><div class="heard" id="heard${it.id}"></div></div></div>`;
+    play(it.id);
+  } else fb.innerHTML=`<div class="fb ok"><b>✅ Correct! ${cur.tries===1?"⭐ +1":""}</b></div>`;
+  document.getElementById("go").textContent=cur.i+1<cur.list.length?"Next ➜":"Finish 🏁";document.getElementById("go").disabled=false;
 }
-function next(){
-  cur.i++; if(cur.i<cur.list.length) return ask();
-  const n=cur.list.length, pct=Math.round(cur.right/n*100); tabs();
-  view(`<div class="card done"><div class="big">${pct>=80?"😺🏆":pct>=50?"😺👍":"😺💪"}</div><p class="q">${cur.right} / ${n} right first time</p>
-   <p>${pct>=80?"Amazing! Stormy gives you a mint-chocolate ice cream 🍦":"Keep going! Practise your mistakes and try again."}<span class="vi">${pct>=80?"Tuyệt vời!":"Cố lên! Ôn lại câu sai rồi làm lại nhé."}</span></p>
-   <div class="row" style="justify-content:center"><button class="btn" onclick="start('${cur.set}')">Play again</button>${Object.keys(S.miss).length?`<button class="btn alt" onclick="start('fix')">🔁 Fix my mistakes</button>`:""}</div></div>`);
+function next(){cur.i++;if(cur.i<cur.list.length)return ask();
+  const n=cur.list.length,p=Math.round(cur.right/n*100);tabs();
+  view(`<div class="card done"><div class="big">${p>=80?"🎂🏆":p>=50?"🐱👍":"🐱💪"}</div><p class="q">${cur.right} / ${n} right first time</p><p>${p>=80?"Super! Stormy gives you mint-chocolate ice-cream 🍦":"Good try! Fix your mistakes and play again."}<span class="vi">${p>=80?"Tuyệt vời!":"Cố lên! Làm lại câu sai nhé."}</span></p>
+  <div class="row" style="justify-content:center"><button class="btn" onclick="go('${cur.tab}')">Play again</button>${Object.keys(S.miss).length?`<button class="btn alt" onclick="go('fix')">🔁 Fix</button>`:""}</div></div>`);}
+
+// ---------- BUILD ----------
+function build(list){cur={tab:cur.tab==="fix"?"fix":"build",list:list||shuffle(D.build.map(x=>Object.assign({_k:"build"},x))),i:0,right:0};tabs();ask();}
+function askBuild(){
+  const it=cur.list[cur.i],n=cur.list.length;
+  cur.tiles=shuffle([...it.t.map((w,i)=>({w,i})),{w:it.x,i:-1}]);cur.placed=[];
+  view(`<div class="card"><div class="prog"><i style="width:${cur.i/n*100}%"></i></div><div class="row" style="justify-content:space-between"><span class="tag">${cur.i+1} / ${n}</span><span>✅ ${cur.right}</span></div>
+   <p class="q">🧩 Say it in Chinese: “${it.en}”</p><span class="vi">${it.vi} · Có 1 thẻ thừa, cẩn thận!</span>
+   <div class="slots" id="slots"></div><div class="tiles" id="tiles"></div>
+   <div class="row" style="justify-content:center;margin-top:14px"><button class="btn alt" onclick="askBuild()">↺</button><button class="btn" id="go" onclick="checkBuild()" disabled>Check ✔</button></div><div id="fb"></div></div>`);
+  drawTiles();
 }
-save(); tabs();
-view(`<div class="card"><p class="q">Hi Tiger! 🐯 Panda Fun 6 with Stormy: family + yummy food!</p>
-<p>1️⃣ Listen 🔊 &nbsp; 2️⃣ Tap the cards to hear each one &nbsp; 3️⃣ Choose &nbsp; 4️⃣ Say it 3 times 🎤</p>
-<p class="vi">Nghe → chạm từng thẻ để nghe → chọn → nói theo 3 lần. Bắt đầu với 🃏 Word Cards nhé!</p></div>`);
+function drawTiles(){
+  document.getElementById("tiles").innerHTML=cur.tiles.map((t,k)=>`<button class="tile ${cur.placed.includes(k)?"used":""}" onclick="place(${k})">${W(t.w)}</button>`).join("");
+  document.getElementById("slots").innerHTML=cur.placed.map((k,j)=>`<button class="tile" onclick="unplace(${j})">${W(cur.tiles[k].w)}</button>`).join("")||`<span class="vi">Tap the cards in order · Chạm thẻ theo thứ tự</span>`;
+  const g=document.getElementById("go");if(g&&!cur.done)g.disabled=cur.placed.length<cur.list[cur.i].t.length;
+}
+function place(k){if(cur.done||cur.placed.includes(k))return;cur.placed.push(k);drawTiles();}
+function unplace(j){if(cur.done)return;cur.placed.splice(j,1);drawTiles();}
+function checkBuild(){
+  if(cur.done) return next();
+  const it=cur.list[cur.i];cur.tries++;
+  const got=cur.placed.map(k=>cur.tiles[k].w[0]).join(" "),want=it.t.map(w=>w[0]).join(" ");
+  const ok=got===want;mark(it,ok);const fb=document.getElementById("fb");
+  if(!ok){
+    const extra=cur.placed.some(k=>cur.tiles[k].i===-1);
+    fb.innerHTML=`<div class="fb bad"><b>❌ Not yet.</b> ${extra?`One card doesn't belong: <b>${W(it.x)}</b>.<span class="vi">Có 1 thẻ thừa trong câu của con.</span>`:`Check the order. Chinese: <b>who → (méiyǒu / yǒu / xǐhuān) → what</b> → ma?<span class="vi">Xem lại thứ tự từ: ai → làm gì → cái gì.</span>`}<div>Try again!</div></div>`;
+    return;
+  }
+  cur.done=true;
+  fb.innerHTML=`<div class="fb ok"><b>✅ Perfect! ${cur.tries===1?"⭐ +1":""}</b><div class="tx">${T(it.t)}</div><div class="micbox"><b>🎤 Now say it!</b><div class="row" style="justify-content:center;margin-top:8px"><button class="play" onclick="play('${it.id}')">🔊</button>${micBtn(it.id)}</div><div class="heard" id="heard${it.id}"></div></div></div>`;
+  play(it.id);document.getElementById("go").textContent=cur.i+1<cur.list.length?"Next ➜":"Finish 🏁";
+}
+
+// ---------- MIC ----------
+const TARGET={};
+D.fill.forEach(f=>TARGET[f.id]=f.line.map(w=>w[0]==="___"?f.o[0][0]:w[0]).join(""));
+D.build.forEach(b=>TARGET[b.id]=b.t.map(w=>w[0]).join(""));
+D.story.forEach(s=>s.lines.forEach(l=>TARGET[l.id]=l.t.map(w=>w[0]).join("")));
+D.me.forEach(m=>TARGET[m.id+"a"]=m.hz);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micBtn=id=>`<button class="btn mic" onclick="listen('${id}',this)">🎤 Say it</button>`;
+let rec=null,mr=null;
+function cjk(s){return [...(s||"")].filter(c=>/[一-鿿]/.test(c));}
+function score(heard,target,any){
+  if(any&&heard.includes(any)) return 1;
+  const t=cjk(target);if(!t.length)return 1;const h=cjk(heard);let pool=[...h],n=0;
+  t.forEach(c=>{const j=pool.indexOf(c);if(j>=0){n++;pool.splice(j,1);}});return n/t.length;
+}
+function listen(id,btn,any){
+  const out=document.getElementById("heard"+id);
+  if(SR){
+    try{rec&&rec.abort();}catch(e){}
+    rec=new SR();rec.lang="zh-CN";rec.interimResults=false;rec.maxAlternatives=3;
+    btn.textContent="👂 Listening…";btn.disabled=true;
+    let got=false;
+    rec.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);const best=Math.max(...alts.map(a=>score(a,TARGET[id],any)));
+      const st=best>=.75?3:best>=.4?2:1;S.stars+=st===3?1:0;save();
+      out.innerHTML=`${"⭐".repeat(st)}${"☆".repeat(3-st)} <b>${st===3?"Wonderful! Rất rõ!":st===2?"Good! Nói to và rõ hơn chút nữa.":"Listen 🔊 and try again! Nghe mẫu rồi thử lại."}</b><br><span class="vi">Stormy heard: ${alts[0]}</span>`;};
+    rec.onerror=e=>{out.innerHTML=e.error==="not-allowed"?"Mic is off. Bấm Cho phép micro trong Safari nhé.":"Stormy didn't hear. Try again, louder! Nói to hơn nhé.";};
+    rec.onend=()=>{btn.textContent="🎤 Say it";btn.disabled=false;if(!got&&!out.innerHTML)out.textContent="Try again, louder!";};
+    out.innerHTML="";rec.start();return;
+  }
+  // fallback: record and play back
+  if(!navigator.mediaDevices||!window.MediaRecorder){out.textContent="Say it 3 times out loud! Nói to 3 lần nhé.";return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{
+    const ch=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>ch.push(e.data);
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const u=URL.createObjectURL(new Blob(ch));out.innerHTML=`<audio controls src="${u}"></audio><br>Compare with 🔊. Same? <span class="vi">Nghe lại giọng con, so với mẫu.</span>`;btn.textContent="🎤 Say it";};
+    mr.start();btn.textContent="⏹ Stop";btn.onclick=()=>{mr.stop();btn.onclick=()=>listen(id,btn,any);};
+  }).catch(()=>out.textContent="Mic is off. Bấm Cho phép micro nhé.");
+}
+
+// ---------- ROLE-PLAY ----------
+function role(){
+  cur={tab:"role",steps:D.role.flatMap(sid=>{const s=D.story.find(x=>x.id===sid);return s.lines.map(l=>Object.assign({sc:s},l));}),i:0};tabs();roleStep();
+}
+async function roleStep(){
+  const st=cur.steps,i=cur.i;if(i>=st.length){view(`<div class="card done"><div class="big">🎭🎂</div><p class="q">Bravo, actor Peter! 🎉</p><div class="row" style="justify-content:center"><button class="btn" onclick="role()">Again</button><button class="btn alt" onclick="go('me')">🙋 About Me</button></div></div>`);return;}
+  const l=st[i],mine=l.who==="P";
+  const prev=st.slice(Math.max(0,i-3),i).filter(x=>x.sc===l.sc);
+  view(`<div class="card"><div class="prog"><i style="width:${i/st.length*100}%"></i></div><p class="q">🎭 You are Peter 🐯 <span class="tag">${l.sc.title}</span></p>
+   ${prev.map(x=>`<div class="line ${x.who}" style="opacity:.55"><div class="who">${D.who[x.who][1]}</div><div class="tx" style="font-size:18px">${T(x.t)}</div></div>`).join("")}
+   <div class="line ${l.who}" id="L${l.id}"><div class="who">${D.who[l.who][1]}<small>${D.who[l.who][0]}</small></div><div><div class="tx">${mine?T(l.t):T(l.t)}</div><div class="en" style="display:block">${mine?l.en:""}</div></div></div>
+   ${mine?`<div class="micbox"><b>🎤 Your turn! Say Peter's line.</b><span class="vi">Đến lượt con! Nói câu của Peter.</span><div class="row" style="justify-content:center;margin-top:8px">${micBtn(l.id)}<button class="play" onclick="play('${l.id}')" title="Help">🔊</button></div><div class="heard" id="heard${l.id}"></div></div>`:""}
+   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" onclick="cur.i++;roleStep()">Next ➜</button></div></div>`);
+  if(!mine){await say1(l.id);}
+}
+
+// ---------- ABOUT ME ----------
+function me(list){cur={tab:cur.tab==="fix"?"fix":"me",list:list||D.me.map(x=>Object.assign({_k:"me"},x)),i:0,right:0};tabs();ask();}
+function askMe(){
+  const it=cur.list[cur.i],n=cur.list.length;
+  view(`<div class="card"><div class="prog"><i style="width:${cur.i/n*100}%"></i></div><span class="tag">${cur.i+1} / ${n}</span>
+   <p class="q">🐱 Stormy asks YOU:</p><div class="line S"><div class="who">🐱<small>Stormy</small></div><div class="tx">${T(it.q)}</div><button class="play" onclick="play('${it.id}q')">🔊</button></div>
+   <details style="margin:6px 0"><summary class="vi">Need help? · Cần gợi ý?</summary>${it.en}</details>
+   <div class="micbox"><b>🎤 Answer in Chinese — a whole sentence!</b><span class="vi">Trả lời cả câu, bằng tiếng Trung.</span><div class="row" style="justify-content:center;margin-top:8px">${micBtn(it.id+"a").replace("listen('"+it.id+"a',this)",`listen('${it.id}a',this,${it.any?`'${it.any}'`:"''"})`)}</div><div class="heard" id="heard${it.id}a"></div></div>
+   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn alt" onclick="showMe()">📗 Model answer</button><button class="btn" onclick="next()">Next ➜</button></div><div id="fb"></div></div>`);
+  play(it.id+"q");
+}
+function showMe(){const it=cur.list[cur.i];document.getElementById("fb").innerHTML=`<div class="fb ok"><b>📗 Peter can say:</b><div class="tx">${T(it.a)}</div>${it.any?`<span class="vi">Con thích món khác cũng được: 我喜欢 + píngguǒ / dàngāo / kělè…</span>`:""}</div>`;play(it.id+"a");}
+
+// ---------- FIX ----------
+function fix(){
+  const keys=Object.keys(S.miss);
+  if(!keys.length){view(`<div class="card done"><div class="big">🐱🎉</div><p class="q">No mistakes to fix!</p><p class="vi">Không còn câu sai. Giỏi lắm!</p></div>`);return;}
+  const find=k=>{const[t,id]=k.split("/");const src={quiz:D.quiz,fill:D.fill,build:D.build}[t]||[];const x=src.find(y=>y.id===id);return x&&Object.assign({_k:t},x);};
+  const list=shuffle(keys.map(find).filter(Boolean));
+  cur={tab:"fix",list,i:0,right:0};tabs();ask();
+}
+// build items inside mixed lists use checkBuild via the main button
+const _check=check;check=function(){const it=cur.list&&cur.list[cur.i];if(it&&it._k==="build")return checkBuild();return _check();};
+save();tabs();home();
 </script>
 </body>
 </html>
