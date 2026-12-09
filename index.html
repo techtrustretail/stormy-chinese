@@ -612,6 +612,10 @@ const screens = {
         <span class="ic" style="background:${l.color}">${open?l.island:'🔒'}</span>
         <span class="grow"><span class="t">${esc(l.title)}</span><br><span class="s muted">${esc(l.subtitle)}</span></span>
         ${open?starsHtml(Math.round(lessonStars(id)/4)):''}</button>`; }).join('')}
+      ${[['pinyin-test-review.html','#7bdcb5','📝','Panda Fun 5 · Pinyin Test Fix-Up','My family · 你家有几口人 · q j x h b · tones'],
+         ['panda6-review.html','#d83a3a','🎄','Panda Fun 6 · Peter’s Christmas Birthday','Comic story · 我喜欢… · apple, cake, coke, ice-cream']]
+        .map(([h,c,ic,t,s])=>`<button class="isle" onclick="location.href='${h}'"><span class="ic" style="background:${c}">${ic}</span>
+          <span class="grow"><span class="t">${t}</span><br><span class="s muted">${s}</span></span><span style="font-size:20px">➜</span></button>`).join('')}
       ${(() => { const open = true;
         return `<button class="isle ${open?'':'locked'}" ${open?'data-go="review"':''}><span class="ic" style="background:linear-gradient(135deg,#ffd166,#ffafcc)">${open?'👑':'🔒'}</span>
           <span class="grow"><span class="t">Boss Battle Review</span><br><span class="s muted">${open?'12 mixed questions from every island · play every 2 weeks':''}</span></span>${open?starsHtml(P.st.review||0):''}</button>`; })()}
