@@ -138,8 +138,8 @@ function go(k){audio.pause();cur={tab:k};tabs();({story,quiz:()=>mc("quiz"),fill
 function render(){const c=cur;tabs();if(c.tab==="story")story(c.sc);else if(c.list)ask();else go(c.tab);}
 
 function home(){view(`<div class="card"><div class="scene">🎄🎂🐯👓🐱🎀⚡</div>
-<p class="q">It's Christmas and it's Peter's birthday! Stormy, Mai Chi and Tun come to the party. Big brother Kevin is there too!</p>
-<p class="vi">Hôm nay là Noel và cũng là sinh nhật Peter! Stormy, Mai Chi và Tun tới dự tiệc, có cả anh Kevin!</p>
+<p class="q">It's Christmas and it's Peter's birthday! Stormy, Mai Chi, Tun, Rhodi and little Anna come to the party. Big brother Kevin is there too!</p>
+<p class="vi">Hôm nay là Noel và cũng là sinh nhật Peter! Stormy, Mai Chi, Tun, Rhodi và bé Anna tới dự tiệc, có cả anh Kevin!</p>
 <p>Start with <b>📖 Story</b>. Then do one tab a day.</p>
 <div class="row"><button class="btn" onclick="go('story')">📖 Read the story</button></div></div>`);}
 
@@ -262,7 +262,7 @@ function ask(){
    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="go" onclick="check()" disabled>Check ✔</button></div><div id="fb"></div></div>`);
   if(it._k==="quiz") setTimeout(playRef,400);
 }
-const av=c=>(D.photo||[]).includes(c)?`<img class="av" src="img/party6/${c}.jpg" alt="">`:`<span style="font-size:30px">${av(c)}</span>`;
+const av=c=>(D.photo||[]).includes(c)?`<img class="av" src="img/party6/${c}.jpg" alt="">`:`<span style="font-size:30px">${D.who[c][1]}</span>`;
 async function playRef(){const it=cur.list[cur.i];const i=cur.i;for(const id of (it.ref||[])){if(cur.list[cur.i]!==it||cur.i!==i)return;await say1(id);await wait(350);}}
 function pick(k){if(cur.done)return;const it=cur.list[cur.i];document.querySelectorAll(".opt").forEach(e=>e.classList.remove("sel"));document.getElementById("o"+k).classList.add("sel");cur.sel=k;document.getElementById("go").disabled=false;
   if(it._k==="fill"){document.getElementById("gap").innerHTML=W(it.o[k]);document.getElementById("gap").style.color="#2a6fb0";}}
