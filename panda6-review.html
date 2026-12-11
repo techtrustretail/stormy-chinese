@@ -117,6 +117,7 @@ const A=id=>`audio/party6/${id}.mp3`;
 const KEY="stormy-party6";
 let LS;try{LS=window.localStorage;LS.getItem(KEY)}catch(e){LS={getItem:()=>null,setItem:()=>{}}}
 const S=Object.assign({stars:0,miss:{},hz:false,en:true,gl:true},JSON.parse(LS.getItem(KEY)||"{}"));
+if(S.v!==2){S.en=true;S.gl=true;S.v=2;}
 const save=()=>{LS.setItem(KEY,JSON.stringify(S));document.getElementById("stars").textContent="⭐ "+S.stars;document.getElementById("hzb").style.background=S.hz?"#e5c84a":"";document.getElementById("enb").style.background=S.gl!==false?"#e5c84a":"";};
 const view=h=>document.getElementById("view").innerHTML=h;
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
